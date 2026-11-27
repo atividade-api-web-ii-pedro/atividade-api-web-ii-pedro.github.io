@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFFFFF">
+    <title>To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <div class="app-card">
+            <section id="cabecalho" aria-label="Cabeçalho da lista de tarefas">
+                <div class="cabecalho-conteudo">
+                    <div class="top-bar">
+                        <div class="app-marca" aria-hidden="true">
+                            <span class="app-marca-icone"></span>
+                        </div>
+                        <span class="top-bar-subtitulo">TODAS AS TAREFAS</span>
+                        <div class="top-bar-acoes">
+                            <button type="button" id="editar_tema" class="icon-btn" title="Alterar tema" aria-label="Alterar tema">
+                                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8Zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12Zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8Zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8Zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5Z"/>
+                                </svg>
+                            </button>
+                            <button type="button" id="compartihar_tudo" class="icon-btn" title="Compartilhar tarefas" aria-label="Compartilhar tarefas">
+                                <img src="imagens/img-compartilhamento.png" alt="Compartilhar" class="icon-img">
+                            </button>
+                            <button type="button" id="botao_config" class="icon-btn" title="Configurações" aria-label="Abrir configurações">
+                                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.37 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58ZM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="header-principal">
+                        <div class="header-titulo-grupo">
+                            <h1 id="titulo_pagina">To Do's</h1>
+                            <p class="header-subtitulo">Organize o seu dia com leveza</p>
+                        </div>
+                        <button type="button" id="adicionar_tarefa" class="btn-add-fab" title="Adicionar nova tarefa" aria-label="Adicionar nova tarefa">
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Tarefas" aria-label="Lista de tarefas">
+                <div id="lista_tarefas"></div>
+            </section>
+
+            <section id="adionando_tarefa" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo_nova_tarefa">
+                <div class="modal-card">
+                    <div class="sheet-handle" aria-hidden="true"></div>
+                    <div class="modal-header">
+                        <h3 id="titulo_nova_tarefa">Nova tarefa</h3>
+                        <button type="button" id="fecha_adiconar_tarefa" class="btn-fechar" aria-label="Fechar janela de nova tarefa">✕</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="m3-field">
+                            <label for="adiciona_nome">Adicionar Nome</label>
+                            <input type="text" name="nome" id="adiciona_nome" placeholder="Ex: Revisar atividade de Web II" autocomplete="off">
+                        </div>
+
+                        <div class="m3-field">
+                            <label for="adiciona_descricao">Adicionar descrição</label>
+                            <input type="text" name="desc" id="adiciona_descricao" placeholder="Detalhes opcionais sobre a tarefa" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" id="adiciona_tarefa" class="btn-m3-filled">Adicionar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Configuracoes" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo_configuracoes">
+                <div class="modal-card">
+                    <div class="sheet-handle" aria-hidden="true"></div>
+                    <div class="modal-header">
+                        <h3 id="titulo_configuracoes">Configurações</h3>
+                        <button type="button" id="fecha_configuracoes" class="btn-fechar" aria-label="Fechar configurações">✕</button>
+                    </div>
+
+                    <div class="modal-body config-lista">
+                        <div class="config-item">
+                            <label for="notificacao" class="config-texto">
+                                <span class="config-titulo">Habilitar notificações</span>
+                                <span class="config-descricao">Receba alertas sobre suas tarefas</span>
+                            </label>
+                            <input type="checkbox" name="notificacao" id="notificacao" class="m3-switch">
+                        </div>
+
+                        <div class="config-item">
+                            <label for="vibracao" class="config-texto">
+                                <span class="config-titulo">Habilitar vibração</span>
+                                <span class="config-descricao">Retorno tátil em dispositivos móveis</span>
+                            </label>
+                            <input type="checkbox" name="vibrar" id="vibracao" class="m3-switch">
+                        </div>
+
+                        <div class="config-item">
+                            <label for="ler_voz" class="config-texto">
+                                <span class="config-titulo">Habilitar leitura em voz</span>
+                                <span class="config-descricao">Ouvir suas tarefas por síntese de fala</span>
+                            </label>
+                            <input type="checkbox" name="leitura" id="ler_voz" class="m3-switch">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="compartilhando" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo_compartilhar">
+                <div class="modal-card">
+                    <div class="sheet-handle" aria-hidden="true"></div>
+                    <div class="modal-header">
+                        <div class="modal-titulo-com-icone">
+                            <span class="modal-icone-badge" aria-hidden="true">
+                                <img src="imagens/img-compartilhamento.png" alt="" class="icon-img">
+                            </span>
+                            <h3 id="titulo_compartilhar">Compartilhar tarefas</h3>
+                        </div>
+                        <button type="button" id="fecha_compartilhamento" class="btn-fechar" aria-label="Fechar compartilhamento">✕</button>
+                    </div>
+
+                    <div class="modal-body share-acoes">
+                        <button type="button" id="compartilhar_txt" class="btn-m3-tonal btn-share">
+                            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z"/>
+                            </svg>
+                            <span>Compartilhar como arquivo txt</span>
+                        </button>
+                        <button type="button" id="copiar_area_transferencia" class="btn-m3-outlined btn-share">
+                            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1Zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2Zm0 16H8V7h11v14Z"/>
+                            </svg>
+                            <span>Copiar para a área de transferência</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="edicao" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo_tema">
+                <div class="modal-card">
+                    <div class="sheet-handle" aria-hidden="true"></div>
+                    <div class="modal-header">
+                        <h3 id="titulo_tema">Personalizar tema</h3>
+                        <button type="button" id="fecha_edicao" class="btn-fechar" aria-label="Fechar seleção de tema">✕</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p class="modal-subtitulo">Escolha uma paleta inspirada no Material You</p>
+                        <div class="temas-grid">
+                            <button type="button" id="tema_preto" class="tema-opcao">
+                                <span class="tema-swatch swatch-preto" aria-hidden="true"></span>
+                                <span>Preto</span>
+                            </button>
+                            <button type="button" id="tema_azul" class="tema-opcao">
+                                <span class="tema-swatch swatch-azul" aria-hidden="true"></span>
+                                <span>Azul</span>
+                            </button>
+                            <button type="button" id="tema_roxo" class="tema-opcao">
+                                <span class="tema-swatch swatch-roxo" aria-hidden="true"></span>
+                                <span>Roxo</span>
+                            </button>
+                            <button type="button" id="tema_amarelo" class="tema-opcao">
+                                <span class="tema-swatch swatch-amarelo" aria-hidden="true"></span>
+                                <span>Amarelo</span>
+                            </button>
+                            <button type="button" id="tema_verde" class="tema-opcao">
+                                <span class="tema-swatch swatch-verde" aria-hidden="true"></span>
+                                <span>Verde</span>
+                            </button>
+                            <button type="button" id="tema_vermelho" class="tema-opcao">
+                                <span class="tema-swatch swatch-vermelho" aria-hidden="true"></span>
+                                <span>Vermelho</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="new_script.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

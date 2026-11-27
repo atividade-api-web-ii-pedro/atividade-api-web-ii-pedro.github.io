@@ -1,0 +1,1180 @@
+/* ==========================================================================
+   Material Design 3 (m3.material.io) + Clean Minimal Task App Reference
+   Design Tokens & Dynamic Color Themes
+   ========================================================================== */
+
+:root {
+    /* M3 Color Roles — Default (Clean Neutral + Modern Blue Accent) */
+    --md-sys-color-primary: #1A73E8;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #D3E3FD;
+    --md-sys-color-on-primary-container: #041E49;
+
+    --md-sys-color-secondary: #535E71;
+    --md-sys-color-on-secondary: #FFFFFF;
+    --md-sys-color-secondary-container: #E8EEF9;
+    --md-sys-color-on-secondary-container: #131C2B;
+
+    --md-sys-color-surface: #FFFFFF;
+    --md-sys-color-surface-dim: #E6E9EF;
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #F4F6FA;
+    --md-sys-color-surface-container: #EEF1F6;
+    --md-sys-color-surface-container-high: #E7ECF3;
+    --md-sys-color-surface-container-highest: #DFE5EE;
+
+    --md-sys-color-on-surface: #1A1C1E;
+    --md-sys-color-on-surface-variant: #5E6470;
+    --md-sys-color-outline: #C4C7CF;
+    --md-sys-color-outline-variant: #E5E8EF;
+    --md-sys-color-error-container: #FFDAD6;
+    --md-sys-color-on-error-container: #93000A;
+    --md-sys-color-scrim: rgba(15, 23, 42, 0.42);
+    --md-sys-color-accent-dot: #EF4444;
+
+    /* Category Accent Pills (inspired by reference) */
+    --pill-yellow: #FACC15;
+    --pill-pink: #F43F5E;
+    --pill-blue: #3B82F6;
+    --pill-green: #22C55E;
+
+    /* M3 Shape Scale */
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 14px;
+    --md-sys-shape-corner-large: 20px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-full: 9999px;
+
+    /* M3 Typography */
+    --font-display: 'Plus Jakarta Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+    --font-body: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* M3 Elevation Shadows */
+    --md-elevation-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px 1px rgba(15, 23, 42, 0.04);
+    --md-elevation-2: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --md-elevation-3: 0 12px 36px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --md-elevation-modal: 0 24px 60px rgba(15, 23, 42, 0.22), 0 8px 20px rgba(15, 23, 42, 0.1);
+
+    /* Icon image blending for light/dark themes (PNG with white background) */
+    --icon-img-filter: none;
+    --icon-img-blend: multiply;
+    --icon-img-opacity: 0.72;
+    --icon-img-opacity-hover: 1;
+
+    /* Motion */
+    --md-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+    --md-motion-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+/* ==========================================================================
+   Material You Dynamic Theme Presets (use via body.tema-* or data-tema)
+   ========================================================================== */
+
+body.tema-preto,
+body[data-tema="preto"] {
+    --md-sys-color-primary: #D0BCFF;
+    --md-sys-color-on-primary: #211047;
+    --md-sys-color-primary-container: #2F2A3D;
+    --md-sys-color-on-primary-container: #EDE7FF;
+
+    --md-sys-color-surface: #16171A;
+    --md-sys-color-surface-dim: #0E0F12;
+    --md-sys-color-surface-container-lowest: #16171A;
+    --md-sys-color-surface-container-low: #0F1013;
+    --md-sys-color-surface-container: #1F2126;
+    --md-sys-color-surface-container-high: #282B31;
+    --md-sys-color-surface-container-highest: #32363E;
+
+    --md-sys-color-on-surface: #F1F2F6;
+    --md-sys-color-on-surface-variant: #A6ACB8;
+    --md-sys-color-outline: #4B505C;
+    --md-sys-color-outline-variant: #2A2D35;
+    --md-sys-color-error-container: #93000A;
+    --md-sys-color-on-error-container: #FFDAD6;
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.65);
+
+    --md-elevation-3: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.35);
+    --icon-img-filter: invert(1);
+    --icon-img-blend: screen;
+    --icon-img-opacity: 0.82;
+    --icon-img-opacity-hover: 1;
+}
+
+body.tema-azul,
+body[data-tema="azul"] {
+    --md-sys-color-primary: #0B57D0;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #D3E3FD;
+    --md-sys-color-on-primary-container: #041E49;
+    --md-sys-color-surface-container-low: #EFF4FC;
+    --md-sys-color-surface-container: #E7EFFB;
+    --md-sys-color-surface-container-high: #DCE7F8;
+}
+
+body.tema-roxo,
+body[data-tema="roxo"] {
+    --md-sys-color-primary: #6750A4;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #EADDFF;
+    --md-sys-color-on-primary-container: #21005D;
+    --md-sys-color-surface-container-low: #F7F2FA;
+    --md-sys-color-surface-container: #F3EDF7;
+    --md-sys-color-surface-container-high: #ECE6F0;
+    --md-sys-color-outline-variant: #E7E0EC;
+}
+
+body.tema-amarelo,
+body[data-tema="amarelo"] {
+    --md-sys-color-primary: #946200;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #FFDEA6;
+    --md-sys-color-on-primary-container: #2F1D00;
+    --md-sys-color-surface-container-low: #FCF8F0;
+    --md-sys-color-surface-container: #F7F0E2;
+    --md-sys-color-surface-container-high: #F1E7D4;
+    --md-sys-color-outline-variant: #EAE0CE;
+}
+
+body.tema-verde,
+body[data-tema="verde"] {
+    --md-sys-color-primary: #146C2E;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #C4EED0;
+    --md-sys-color-on-primary-container: #072711;
+    --md-sys-color-surface-container-low: #F1F8F3;
+    --md-sys-color-surface-container: #E8F3EB;
+    --md-sys-color-surface-container-high: #DCECE1;
+    --md-sys-color-outline-variant: #DDE8E0;
+}
+
+body.tema-vermelho,
+body[data-tema="vermelho"] {
+    --md-sys-color-primary: #B3261E;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #FFDAD6;
+    --md-sys-color-on-primary-container: #410002;
+    --md-sys-color-surface-container-low: #FDF4F3;
+    --md-sys-color-surface-container: #F9EAE8;
+    --md-sys-color-surface-container-high: #F3DFDC;
+    --md-sys-color-outline-variant: #EEDAD7;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.28s var(--md-motion-standard), color 0.28s var(--md-motion-standard);
+}
+
+button,
+input {
+    font-family: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    touch-action: manipulation;
+}
+
+:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   App Shell & Card Layout (Mobile-First)
+   ========================================================================== */
+
+.app-shell {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.app-card {
+    width: 100%;
+    min-height: 100dvh;
+    background-color: var(--md-sys-color-surface-container-lowest);
+    display: flex;
+    flex-direction: column;
+    padding:
+        max(16px, env(safe-area-inset-top))
+        20px
+        max(24px, env(safe-area-inset-bottom));
+    transition: background-color 0.28s var(--md-motion-standard), box-shadow 0.28s var(--md-motion-standard);
+}
+
+/* ==========================================================================
+   Header (#cabecalho) — Reference Top Bar + Title & Add Action
+   ========================================================================== */
+
+#cabecalho {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.cabecalho-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Top utility bar echoing the clean reference header */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+}
+
+.app-marca {
+    width: 32px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+.app-marca-icone {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--md-sys-color-outline);
+    border-radius: 6px;
+    display: block;
+}
+
+.app-marca-icone::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-accent-dot);
+    box-shadow: 0 0 0 2px var(--md-sys-color-surface-container-lowest);
+}
+
+.top-bar-subtitulo {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: left;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.top-bar-acoes {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* M3 Standard Icon Buttons (40px–44px accessible touch target) */
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--md-sys-shape-corner-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--md-sys-color-on-surface-variant);
+    background-color: transparent;
+    transition:
+        background-color 0.2s var(--md-motion-standard),
+        color 0.2s var(--md-motion-standard),
+        transform 0.15s var(--md-motion-standard);
+}
+
+.icon-btn:hover {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+}
+
+.icon-btn:active {
+    transform: scale(0.93);
+    background-color: var(--md-sys-color-surface-container-high);
+}
+
+.icon-svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.icon-img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+    display: block;
+    filter: var(--icon-img-filter);
+    mix-blend-mode: var(--icon-img-blend);
+    opacity: var(--icon-img-opacity);
+    transition: opacity 0.2s var(--md-motion-standard), filter 0.2s var(--md-motion-standard);
+}
+
+.icon-btn:hover .icon-img {
+    opacity: var(--icon-img-opacity-hover);
+}
+
+/* Main Header Row ("To Do's" + Add Button) */
+.header-principal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.header-titulo-grupo {
+    min-width: 0;
+}
+
+#titulo_pagina {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 6vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--md-sys-color-on-surface);
+}
+
+.header-subtitulo {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* M3 Tonal FAB / Add Button (#adicionar_tarefa) */
+#adicionar_tarefa.btn-add-fab {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--md-elevation-1);
+    transition:
+        background-color 0.2s var(--md-motion-standard),
+        color 0.2s var(--md-motion-standard),
+        box-shadow 0.2s var(--md-motion-standard),
+        transform 0.16s var(--md-motion-standard);
+}
+
+#adicionar_tarefa.btn-add-fab:hover {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--md-elevation-2);
+    transform: translateY(-1px);
+}
+
+#adicionar_tarefa.btn-add-fab:active {
+    transform: scale(0.94);
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Task List (#Tarefas / #lista_tarefas)
+   Styled to match References/img-reference.png + Material 3 List Items
+   ========================================================================== */
+
+#Tarefas {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+}
+
+#lista_tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    flex: 1;
+}
+
+/* Graceful M3 Empty State when no tasks exist yet */
+#lista_tarefas:empty {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 48px 20px;
+    margin: 12px 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1.5px dashed var(--md-sys-color-outline-variant);
+}
+
+#lista_tarefas:empty::before {
+    content: "Nenhuma tarefa por enquanto";
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 6px;
+}
+
+#lista_tarefas:empty::after {
+    content: "Toque no botão + acima para criar sua primeira tarefa.";
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+    max-width: 260px;
+}
+
+/* Reusable Task Item Styling (works for .tarefa or generic direct children) */
+#lista_tarefas > .tarefa,
+#lista_tarefas > div,
+#lista_tarefas > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 12px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: transparent;
+    transition:
+        background-color 0.2s var(--md-motion-standard),
+        opacity 0.2s var(--md-motion-standard),
+        transform 0.18s var(--md-motion-standard);
+}
+
+#lista_tarefas > .tarefa:hover,
+#lista_tarefas > div:hover,
+#lista_tarefas > li:hover {
+    background-color: var(--md-sys-color-surface-container-low);
+}
+
+/* Circular Checkbox (just like References/img-reference.png) */
+#lista_tarefas input[type="checkbox"],
+.tarefa-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    margin-top: 2px;
+    border-radius: var(--md-sys-shape-corner-full);
+    border: 1.8px solid var(--md-sys-color-outline);
+    background-color: transparent;
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+    transition:
+        background-color 0.2s var(--md-motion-standard),
+        border-color 0.2s var(--md-motion-standard),
+        transform 0.15s var(--md-motion-standard);
+}
+
+#lista_tarefas input[type="checkbox"]:hover,
+.tarefa-check:hover {
+    border-color: var(--md-sys-color-primary);
+}
+
+#lista_tarefas input[type="checkbox"]:checked,
+.tarefa-check.checked,
+.tarefa.concluida .tarefa-check {
+    background-color: var(--md-sys-color-outline);
+    border-color: var(--md-sys-color-outline);
+}
+
+#lista_tarefas input[type="checkbox"]:checked::after,
+.tarefa-check.checked::after,
+.tarefa.concluida .tarefa-check::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid var(--md-sys-color-surface);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* Task Content */
+.tarefa-conteudo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tarefa-titulo,
+#lista_tarefas h3,
+#lista_tarefas h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.4;
+    word-break: break-word;
+    transition: color 0.2s var(--md-motion-standard);
+}
+
+.tarefa-descricao,
+#lista_tarefas p {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+/* Completed Task State (matching muted strikethrough in reference) */
+.tarefa.concluida .tarefa-titulo,
+.tarefa.concluida .tarefa-descricao {
+    color: var(--md-sys-color-outline);
+    text-decoration: line-through;
+}
+
+/* Tiny Colored Accent Pills under tasks (reference detail) */
+.tarefa-tags {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.tarefa-tag {
+    width: 14px;
+    height: 3.5px;
+    border-radius: var(--md-sys-shape-corner-full);
+    display: inline-block;
+}
+
+.tarefa-tag.amarelo { background-color: var(--pill-yellow); }
+.tarefa-tag.rosa    { background-color: var(--pill-pink); }
+.tarefa-tag.azul    { background-color: var(--pill-blue); }
+.tarefa-tag.verde   { background-color: var(--pill-green); }
+
+/* Metadata Pill Chip (e.g. time / status chip like "3:30 PM" in reference) */
+.tarefa-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: var(--md-sys-shape-corner-full);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+    white-space: nowrap;
+}
+
+/* Task Action Buttons (Delete ×, Speak, etc.) */
+.tarefa-acoes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.btn-remover-tarefa {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s var(--md-motion-standard), color 0.2s var(--md-motion-standard);
+}
+
+.btn-remover-tarefa:hover {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+/* ==========================================================================
+   Material 3 Modals & Mobile Bottom Sheets
+   Works with style.display = "block"/"flex", .ativo/.aberto, or :target
+   ========================================================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: var(--md-sys-color-scrim);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s var(--md-motion-standard);
+}
+
+.modal-overlay.ativo,
+.modal-overlay.aberto,
+.modal-overlay:target {
+    display: block;
+}
+
+/* Mobile-first: Material 3 Modal Bottom Sheet */
+.modal-card {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
+    padding: 12px 24px max(28px, env(safe-area-inset-bottom));
+    box-shadow: var(--md-elevation-modal);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: slideUpSheet 0.28s var(--md-motion-emphasized);
+}
+
+/* M3 Bottom Sheet Drag Handle */
+.sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-outline);
+    opacity: 0.45;
+    margin: 0 auto 4px;
+    flex-shrink: 0;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.modal-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--md-sys-color-on-surface);
+}
+
+.modal-titulo-com-icone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-icone-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: var(--md-sys-color-primary-container);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-subtitulo {
+    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 16px;
+}
+
+.btn-fechar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s var(--md-motion-standard), color 0.2s var(--md-motion-standard), transform 0.15s;
+}
+
+.btn-fechar:hover {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+}
+
+.btn-fechar:active {
+    transform: scale(0.92);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+/* ==========================================================================
+   Material 3 Text Fields (#adionando_tarefa)
+   ========================================================================== */
+
+.m3-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.m3-field label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+    padding-left: 2px;
+}
+
+.m3-field input[type="text"] {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    font-size: 1rem; /* Prevents iOS Safari auto-zoom */
+    color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1.5px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    transition:
+        border-color 0.2s var(--md-motion-standard),
+        background-color 0.2s var(--md-motion-standard),
+        box-shadow 0.2s var(--md-motion-standard);
+}
+
+.m3-field input[type="text"]::placeholder {
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: 0.7;
+}
+
+.m3-field input[type="text"]:hover {
+    border-color: var(--md-sys-color-outline);
+}
+
+.m3-field input[type="text"]:focus {
+    outline: none;
+    background-color: var(--md-sys-color-surface);
+    border-color: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+}
+
+/* ==========================================================================
+   Material 3 Buttons (Filled, Tonal, Outlined)
+   ========================================================================== */
+
+.btn-m3-filled,
+.btn-m3-tonal,
+.btn-m3-outlined {
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: var(--md-sys-shape-corner-full);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    transition:
+        background-color 0.2s var(--md-motion-standard),
+        border-color 0.2s var(--md-motion-standard),
+        box-shadow 0.2s var(--md-motion-standard),
+        transform 0.15s var(--md-motion-standard);
+}
+
+.btn-m3-filled {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--md-elevation-1);
+}
+
+.btn-m3-filled:hover {
+    filter: brightness(1.06);
+    box-shadow: var(--md-elevation-2);
+}
+
+.btn-m3-filled:active {
+    transform: scale(0.98);
+    box-shadow: none;
+}
+
+.btn-m3-tonal {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.btn-m3-tonal:hover {
+    filter: brightness(0.96);
+}
+
+.btn-m3-tonal:active {
+    transform: scale(0.98);
+}
+
+.btn-m3-outlined {
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    border: 1.5px solid var(--md-sys-color-outline);
+}
+
+.btn-m3-outlined:hover {
+    background-color: var(--md-sys-color-surface-container-low);
+    border-color: var(--md-sys-color-primary);
+}
+
+.btn-m3-outlined:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Material 3 Settings List & Switches (#Configuracoes)
+   ========================================================================== */
+
+.config-lista {
+    gap: 8px;
+}
+
+.config-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-surface-container-low);
+    transition: background-color 0.2s var(--md-motion-standard);
+}
+
+.config-item:hover {
+    background-color: var(--md-sys-color-surface-container);
+}
+
+.config-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.config-titulo {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+}
+
+.config-descricao {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Authentic Material Design 3 Switch */
+.m3-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 52px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-surface-container-highest);
+    border: 2px solid var(--md-sys-color-outline);
+    cursor: pointer;
+    transition:
+        background-color 0.22s var(--md-motion-standard),
+        border-color 0.22s var(--md-motion-standard);
+}
+
+.m3-switch::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-outline);
+    transform: translateY(-50%);
+    transition:
+        transform 0.22s var(--md-motion-emphasized),
+        width 0.22s var(--md-motion-standard),
+        height 0.22s var(--md-motion-standard),
+        background-color 0.22s var(--md-motion-standard);
+}
+
+.m3-switch:checked {
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+}
+
+.m3-switch:checked::before {
+    width: 24px;
+    height: 24px;
+    background-color: var(--md-sys-color-on-primary);
+    transform: translate(16px, -50%);
+}
+
+/* ==========================================================================
+   Share Actions (#compartilhando)
+   ========================================================================== */
+
+.share-acoes {
+    gap: 12px;
+}
+
+.btn-share {
+    justify-content: flex-start;
+    padding: 14px 18px;
+    border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* ==========================================================================
+   Material You Theme Selector Grid (#edicao)
+   ========================================================================== */
+
+.temas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tema-opcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    min-height: 54px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1.5px solid var(--md-sys-color-outline-variant);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    text-align: left;
+    transition:
+        border-color 0.2s var(--md-motion-standard),
+        background-color 0.2s var(--md-motion-standard),
+        transform 0.16s var(--md-motion-standard);
+}
+
+.tema-opcao:hover {
+    background-color: var(--md-sys-color-surface-container);
+    border-color: var(--md-sys-color-primary);
+    transform: translateY(-1px);
+}
+
+.tema-opcao:active {
+    transform: scale(0.97);
+}
+
+.tema-opcao.tema-ativo {
+    background-color: var(--md-sys-color-primary-container);
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.tema-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--md-sys-shape-corner-full);
+    flex-shrink: 0;
+    border: 2px solid rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.swatch-preto    { background: linear-gradient(135deg, #16171A 50%, #D0BCFF 50%); }
+.swatch-azul     { background: linear-gradient(135deg, #0B57D0 50%, #D3E3FD 50%); }
+.swatch-roxo     { background: linear-gradient(135deg, #6750A4 50%, #EADDFF 50%); }
+.swatch-amarelo  { background: linear-gradient(135deg, #946200 50%, #FFDEA6 50%); }
+.swatch-verde    { background: linear-gradient(135deg, #146C2E 50%, #C4EED0 50%); }
+.swatch-vermelho { background: linear-gradient(135deg, #B3261E 50%, #FFDAD6 50%); }
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes slideUpSheet {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popDialog {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Small smartphones (<= 360px) */
+@media (max-width: 360px) {
+    .app-card {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .top-bar-subtitulo {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .temas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets & Desktops (>= 600px) — Floating Card like Reference Image */
+@media (min-width: 600px) {
+    body {
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+
+    .app-shell {
+        padding: 36px 20px;
+        justify-content: center;
+    }
+
+    .app-card {
+        max-width: 520px;
+        min-height: min(760px, calc(100dvh - 72px));
+        border-radius: var(--md-sys-shape-corner-extra-large);
+        padding: 28px 32px 32px;
+        box-shadow: var(--md-elevation-3);
+        border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    /* True mathematical centering of "TODAS AS TAREFAS" on tablet/desktop */
+    .top-bar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    .app-marca {
+        justify-self: start;
+    }
+
+    .top-bar-subtitulo {
+        text-align: center;
+        justify-self: center;
+    }
+
+    .top-bar-acoes {
+        justify-self: end;
+    }
+
+    /* Convert Bottom Sheet into centered Material 3 Dialog on larger screens */
+    .sheet-handle {
+        display: none;
+    }
+
+    .modal-card {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+        width: min(440px, calc(100vw - 32px));
+        border-radius: var(--md-sys-shape-corner-extra-large);
+        padding: 28px;
+        animation: popDialog 0.24s var(--md-motion-emphasized);
+    }
+
+    .temas-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Large Desktops (>= 1024px) */
+@media (min-width: 1024px) {
+    .app-shell {
+        padding: 48px 24px;
+    }
+
+    .app-card {
+        max-width: 560px;
+        padding: 32px 36px 36px;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

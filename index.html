@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div>
+            <section id="cabecalho">
+                <div>
+                    <h1 id="titulo_pagina">To Do's</h1>
+                    <div id="adicionar_tarefa">+</div>
+                    <div id="botao_config">⚙</div>
+                    <div id="editar_tema">🖉</div>
+                    <div id="compartihar_tudo"> <img src="imagens/img-compartilhamento.png"></div>
+                </div>
+            </section>
+            <section id="Tarefas">
+                <div id="lista_tarefas">
+
+                </div>
+            </section>
+            
+            <section id="adionando_tarefa">
+                <h3>Nova tarefa</h3>
+                <button id="fecha_adiconar_tarefa">X</button>
+                <label for="nome">Adicionar Nome</label>
+                <input type="text" name="nome" id="adiciona_nome">
+                <label for="desc">Adicionar descrição</label>
+                <input type="text" name="desc" id="adiciona_descricao">
+                <button id="adiciona_tarefa">Adicionar</button>
+            </section>
+
+            <section id="Configuracoes">
+                <div>
+                    <button id="fecha_configuracoes">X</button>
+                    <label for="notificacao">Habilitar notificações</label>
+                    <input type="checkbox"  name="notificacao" id="notificacao">
+                    <label for="vibrar">Habilitar vibração</label>
+                    <input type="checkbox" name="vibrar" id="vibracao">
+                    <label for="leitura">Habilitar leitura em voz</label>
+                    <input type="checkbox" name="leitura" id="ler_voz"> 
+                </div>
+            </section>
+
+            <section id="compartilhando">
+                <button id="fecha_compartilhamento">X</button>
+                <button>Compartilhar como arquivo txt</button>
+                <button>Copiar para a área de transferência</button>
+            </section>
+
+            <section id="edicao">
+                <button id="tema_preto">preto</button>
+                <button id="tema_azul">azul</button>
+                <button id="tema_roxo">roxo</button>
+                <button id="tema_amarelo">amarelo</button>
+                <button id="tema_verde">verde</button>
+                <button id="tema_vermelho">vermelho</button>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
