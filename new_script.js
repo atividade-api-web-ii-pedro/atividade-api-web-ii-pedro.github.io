@@ -35,34 +35,28 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector(fechar)?.addEventListener("click", () => fecharModal(modal));
     });
 
-    // Troca de cores (sem alterar o modo claro/escuro)
-    const temas = [
-        { id: "#tema_cinza", classe: "tema-cinza", themeColor: "#EBECEF" },
-        { id: "#tema_azul", classe: "tema-azul", themeColor: "#E8EEF9" },
-        { id: "#tema_roxo", classe: "tema-roxo", themeColor: "#F0ECF6" },
-        { id: "#tema_amarelo", classe: "tema-amarelo", themeColor: "#F4EFE3" },
-        { id: "#tema_verde", classe: "tema-verde", themeColor: "#EAF3EC" },
-        { id: "#tema_vermelho", classe: "tema-vermelho", themeColor: "#F5ECEA" },
-    ];
-
-    const classesTema = temas.map((t) => t.classe);
+    // Botão direto de tema claro / escuro (altera apenas a base branca ou preta)
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    let corThemeColorAtual = "#F3F5F8";
-
-    function atualizarThemeColor() {
-        if (!metaThemeColor) return;
-        const escuro = document.body.classList.contains("tema-escuro");
-        metaThemeColor.setAttribute("content", escuro ? "#131417" : corThemeColorAtual);
-    }
-
-    // Botão direto de tema claro / escuro
     const botaoModo = document.querySelector("#alternar_modo");
+
     botaoModo?.addEventListener("click", () => {
         const escuro = document.body.classList.toggle("tema-escuro");
         botaoModo.setAttribute("aria-pressed", String(escuro));
         botaoModo.setAttribute("title", escuro ? "Alternar tema claro" : "Alternar tema escuro");
-        atualizarThemeColor();
+        if (metaThemeColor) metaThemeColor.setAttribute("content", escuro ? "#111316" : "#F4F5F7");
     });
+
+    // Paleta de cores secundárias (não altera a base clara/escura)
+    const temas = [
+        { id: "#tema_cinza", classe: "tema-cinza" },
+        { id: "#tema_azul", classe: "tema-azul" },
+        { id: "#tema_roxo", classe: "tema-roxo" },
+        { id: "#tema_amarelo", classe: "tema-amarelo" },
+        { id: "#tema_verde", classe: "tema-verde" },
+        { id: "#tema_vermelho", classe: "tema-vermelho" },
+    ];
+
+    const classesTema = temas.map((t) => t.classe);
 
     temas.forEach((tema) => {
         const botao = document.querySelector(tema.id);
@@ -71,8 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
         botao.addEventListener("click", () => {
             document.body.classList.remove(...classesTema);
             document.body.classList.add(tema.classe);
-            corThemeColorAtual = tema.themeColor;
-            atualizarThemeColor();
 
             temas.forEach(({ id }) => {
                 const btn = document.querySelector(id);

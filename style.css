@@ -4,40 +4,41 @@
    ========================================================================== */
 
 :root {
-    /* M3 Color Roles — Padrão (Mineral Slate / Cobalt contido em OKLCH) */
-    --md-sys-color-primary: oklch(0.47 0.135 258);
-    --md-sys-color-on-primary: oklch(0.99 0.004 258);
-    --md-sys-color-primary-container: oklch(0.915 0.036 258);
-    --md-sys-color-on-primary-container: oklch(0.24 0.065 258);
+    /* Base Clara (Branco / Off-white neutro — controlada apenas pelo modo Claro/Escuro) */
+    --md-sys-color-surface: #FFFFFF;
+    --md-sys-color-surface-dim: #ECEEF2;
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #F4F5F7;
+    --md-sys-color-surface-container: #ECEEF2;
+    --md-sys-color-surface-container-high: #E4E7EC;
+    --md-sys-color-surface-container-highest: #DCE0E6;
 
-    --md-sys-color-secondary: oklch(0.45 0.025 258);
-    --md-sys-color-on-secondary: oklch(0.99 0.003 258);
-    --md-sys-color-secondary-container: oklch(0.93 0.015 258);
-    --md-sys-color-on-secondary-container: oklch(0.24 0.022 258);
+    --md-sys-color-on-surface: #181A1E;
+    --md-sys-color-on-surface-variant: #5C616B;
+    --md-sys-color-outline: #8A909B;
+    --md-sys-color-outline-variant: #E2E5EB;
 
-    --md-sys-color-surface: oklch(0.988 0.004 258);
-    --md-sys-color-surface-dim: oklch(0.925 0.01 258);
-    --md-sys-color-surface-container-lowest: oklch(0.996 0.002 258);
-    --md-sys-color-surface-container-low: oklch(0.958 0.008 258);
-    --md-sys-color-surface-container: oklch(0.938 0.01 258);
-    --md-sys-color-surface-container-high: oklch(0.916 0.012 258);
-    --md-sys-color-surface-container-highest: oklch(0.892 0.014 258);
+    /* Cor de destaque padrão (Azul contido) */
+    --md-sys-color-primary: #2558B5;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #DCE7FC;
+    --md-sys-color-on-primary-container: #0F2B63;
 
-    --md-sys-color-on-surface: oklch(0.21 0.014 258);
-    --md-sys-color-on-surface-variant: oklch(0.44 0.016 258);
-    --md-sys-color-outline: oklch(0.57 0.014 258);
-    --md-sys-color-outline-variant: oklch(0.865 0.012 258);
+    --md-sys-color-secondary: #58606E;
+    --md-sys-color-on-secondary: #FFFFFF;
+    --md-sys-color-secondary-container: #EAEDF2;
+    --md-sys-color-on-secondary-container: #1C2026;
 
-    --md-sys-color-error-container: oklch(0.92 0.048 22);
-    --md-sys-color-on-error-container: oklch(0.35 0.13 22);
+    --md-sys-color-error-container: #FDE2DF;
+    --md-sys-color-on-error-container: #8C1D18;
     --md-sys-color-scrim: rgba(15, 19, 28, 0.36);
-    --md-sys-color-accent-dot: oklch(0.59 0.18 24);
+    --md-sys-color-accent-dot: #DC3E35;
 
-    /* Category Accent Pills (contidas e legíveis) */
-    --pill-yellow: oklch(0.78 0.14 86);
-    --pill-pink: oklch(0.62 0.17 14);
-    --pill-blue: oklch(0.58 0.15 254);
-    --pill-green: oklch(0.6 0.14 150);
+    /* Category Accent Pills */
+    --pill-yellow: #D9A31E;
+    --pill-pink: #D94662;
+    --pill-blue: #3272D9;
+    --pill-green: #2B9348;
 
     /* M3 Shape Scale */
     --md-sys-shape-corner-small: 8px;
@@ -49,13 +50,13 @@
     /* Tipografia unificada para Product UI */
     --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-    /* M3 Elevation Levels (sutil e ancorada) */
+    /* M3 Elevation Levels */
     --md-elevation-1: 0 1px 2px rgba(15, 20, 30, 0.06), 0 1px 3px rgba(15, 20, 30, 0.04);
     --md-elevation-2: 0 2px 6px rgba(15, 20, 30, 0.07), 0 1px 2px rgba(15, 20, 30, 0.05);
     --md-elevation-3: 0 10px 28px rgba(15, 20, 30, 0.07), 0 2px 8px rgba(15, 20, 30, 0.04);
     --md-elevation-modal: 0 18px 40px rgba(15, 20, 30, 0.18), 0 4px 12px rgba(15, 20, 30, 0.08);
 
-    /* Tratamento do ícone PNG com fundo branco nos temas claros e escuros */
+    /* Tratamento do ícone PNG com fundo branco nos temas claro e escuro */
     --icon-img-filter: none;
     --icon-img-blend: multiply;
     --icon-img-opacity: 0.72;
@@ -67,202 +68,128 @@
 }
 
 /* ==========================================================================
-   Material You Dynamic Theme Presets — Paletas de Cor + Modo Escuro
+   Base Escura (Preto / Grafite — controlada apenas por body.tema-escuro)
    ========================================================================== */
 
-/* Cinza: Grafite claro / Mineral Neutro */
-body.tema-cinza,
-body[data-tema="cinza"] {
-    --theme-hue: 255;
-    --theme-dark-primary: oklch(0.84 0.01 255);
-    --theme-dark-on-primary: oklch(0.18 0.008 255);
-    --theme-dark-primary-container: oklch(0.3 0.01 255);
-    --theme-dark-on-primary-container: oklch(0.93 0.006 255);
-
-    --md-sys-color-primary: oklch(0.42 0.014 255);
-    --md-sys-color-on-primary: oklch(0.99 0.002 255);
-    --md-sys-color-primary-container: oklch(0.89 0.01 255);
-    --md-sys-color-on-primary-container: oklch(0.22 0.012 255);
-
-    --md-sys-color-surface: oklch(0.975 0.003 255);
-    --md-sys-color-surface-container-lowest: oklch(0.986 0.002 255);
-    --md-sys-color-surface-container-low: oklch(0.938 0.005 255);
-    --md-sys-color-surface-container: oklch(0.912 0.006 255);
-    --md-sys-color-surface-container-high: oklch(0.885 0.007 255);
-    --md-sys-color-surface-container-highest: oklch(0.858 0.008 255);
-
-    --md-sys-color-on-surface: oklch(0.2 0.008 255);
-    --md-sys-color-on-surface-variant: oklch(0.43 0.01 255);
-    --md-sys-color-outline: oklch(0.55 0.009 255);
-    --md-sys-color-outline-variant: oklch(0.845 0.008 255);
-}
-
-/* Azul: Material 3 Ocean Slate */
-body.tema-azul,
-body[data-tema="azul"] {
-    --theme-hue: 256;
-    --theme-dark-primary: oklch(0.78 0.105 256);
-    --theme-dark-on-primary: oklch(0.2 0.055 256);
-    --theme-dark-primary-container: oklch(0.32 0.075 256);
-    --theme-dark-on-primary-container: oklch(0.91 0.04 256);
-
-    --md-sys-color-primary: oklch(0.45 0.145 256);
-    --md-sys-color-on-primary: oklch(0.99 0.004 256);
-    --md-sys-color-primary-container: oklch(0.9 0.048 256);
-    --md-sys-color-on-primary-container: oklch(0.22 0.075 256);
-
-    --md-sys-color-surface: oklch(0.985 0.007 254);
-    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 254);
-    --md-sys-color-surface-container-low: oklch(0.946 0.018 254);
-    --md-sys-color-surface-container: oklch(0.924 0.022 254);
-    --md-sys-color-surface-container-high: oklch(0.898 0.025 254);
-    --md-sys-color-surface-container-highest: oklch(0.872 0.028 254);
-
-    --md-sys-color-on-surface: oklch(0.2 0.022 254);
-    --md-sys-color-on-surface-variant: oklch(0.43 0.028 254);
-    --md-sys-color-outline: oklch(0.55 0.026 254);
-    --md-sys-color-outline-variant: oklch(0.855 0.024 254);
-}
-
-/* Roxo: Material 3 Baseline Iris contido */
-body.tema-roxo,
-body[data-tema="roxo"] {
-    --theme-hue: 296;
-    --theme-dark-primary: oklch(0.8 0.095 296);
-    --theme-dark-on-primary: oklch(0.21 0.055 296);
-    --theme-dark-primary-container: oklch(0.33 0.07 296);
-    --theme-dark-on-primary-container: oklch(0.92 0.04 296);
-
-    --md-sys-color-primary: oklch(0.46 0.125 296);
-    --md-sys-color-on-primary: oklch(0.99 0.004 296);
-    --md-sys-color-primary-container: oklch(0.91 0.045 296);
-    --md-sys-color-on-primary-container: oklch(0.23 0.075 296);
-
-    --md-sys-color-surface: oklch(0.986 0.007 300);
-    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 300);
-    --md-sys-color-surface-container-low: oklch(0.952 0.015 300);
-    --md-sys-color-surface-container: oklch(0.932 0.018 300);
-    --md-sys-color-surface-container-high: oklch(0.908 0.022 300);
-    --md-sys-color-surface-container-highest: oklch(0.882 0.024 300);
-
-    --md-sys-color-on-surface: oklch(0.21 0.02 300);
-    --md-sys-color-on-surface-variant: oklch(0.44 0.024 300);
-    --md-sys-color-outline: oklch(0.56 0.022 300);
-    --md-sys-color-outline-variant: oklch(0.862 0.02 300);
-}
-
-/* Amarelo: Material 3 Warm Ochre / Paper */
-body.tema-amarelo,
-body[data-tema="amarelo"] {
-    --theme-hue: 78;
-    --theme-dark-primary: oklch(0.82 0.105 80);
-    --theme-dark-on-primary: oklch(0.22 0.05 74);
-    --theme-dark-primary-container: oklch(0.35 0.065 76);
-    --theme-dark-on-primary-container: oklch(0.93 0.05 82);
-
-    --md-sys-color-primary: oklch(0.49 0.115 74);
-    --md-sys-color-on-primary: oklch(0.99 0.006 80);
-    --md-sys-color-primary-container: oklch(0.915 0.065 82);
-    --md-sys-color-on-primary-container: oklch(0.26 0.065 72);
-
-    --md-sys-color-surface: oklch(0.986 0.009 84);
-    --md-sys-color-surface-container-lowest: oklch(0.993 0.006 84);
-    --md-sys-color-surface-container-low: oklch(0.956 0.018 84);
-    --md-sys-color-surface-container: oklch(0.935 0.022 84);
-    --md-sys-color-surface-container-high: oklch(0.91 0.026 82);
-    --md-sys-color-surface-container-highest: oklch(0.884 0.028 82);
-
-    --md-sys-color-on-surface: oklch(0.22 0.02 74);
-    --md-sys-color-on-surface-variant: oklch(0.44 0.026 74);
-    --md-sys-color-outline: oklch(0.56 0.024 76);
-    --md-sys-color-outline-variant: oklch(0.865 0.024 82);
-}
-
-/* Verde: Material 3 Botanical Sage */
-body.tema-verde,
-body[data-tema="verde"] {
-    --theme-hue: 152;
-    --theme-dark-primary: oklch(0.79 0.095 152);
-    --theme-dark-on-primary: oklch(0.2 0.05 152);
-    --theme-dark-primary-container: oklch(0.32 0.06 152);
-    --theme-dark-on-primary-container: oklch(0.91 0.04 152);
-
-    --md-sys-color-primary: oklch(0.44 0.11 152);
-    --md-sys-color-on-primary: oklch(0.99 0.004 152);
-    --md-sys-color-primary-container: oklch(0.905 0.048 152);
-    --md-sys-color-on-primary-container: oklch(0.22 0.065 152);
-
-    --md-sys-color-surface: oklch(0.985 0.007 152);
-    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 152);
-    --md-sys-color-surface-container-low: oklch(0.952 0.015 152);
-    --md-sys-color-surface-container: oklch(0.932 0.018 152);
-    --md-sys-color-surface-container-high: oklch(0.906 0.022 152);
-    --md-sys-color-surface-container-highest: oklch(0.88 0.024 152);
-
-    --md-sys-color-on-surface: oklch(0.21 0.02 152);
-    --md-sys-color-on-surface-variant: oklch(0.43 0.024 152);
-    --md-sys-color-outline: oklch(0.55 0.022 152);
-    --md-sys-color-outline-variant: oklch(0.86 0.02 152);
-}
-
-/* Vermelho: Material 3 Terracotta / Rose Clay */
-body.tema-vermelho,
-body[data-tema="vermelho"] {
-    --theme-hue: 24;
-    --theme-dark-primary: oklch(0.8 0.1 24);
-    --theme-dark-on-primary: oklch(0.22 0.06 24);
-    --theme-dark-primary-container: oklch(0.34 0.075 24);
-    --theme-dark-on-primary-container: oklch(0.92 0.04 24);
-
-    --md-sys-color-primary: oklch(0.48 0.145 24);
-    --md-sys-color-on-primary: oklch(0.99 0.004 24);
-    --md-sys-color-primary-container: oklch(0.915 0.044 24);
-    --md-sys-color-on-primary-container: oklch(0.26 0.085 24);
-
-    --md-sys-color-surface: oklch(0.986 0.007 24);
-    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 24);
-    --md-sys-color-surface-container-low: oklch(0.956 0.014 24);
-    --md-sys-color-surface-container: oklch(0.936 0.018 24);
-    --md-sys-color-surface-container-high: oklch(0.912 0.021 24);
-    --md-sys-color-surface-container-highest: oklch(0.886 0.024 24);
-
-    --md-sys-color-on-surface: oklch(0.22 0.02 24);
-    --md-sys-color-on-surface-variant: oklch(0.44 0.024 24);
-    --md-sys-color-outline: oklch(0.56 0.022 24);
-    --md-sys-color-outline-variant: oklch(0.865 0.02 24);
-}
-
-/* Modo Escuro Material 3 — combina automaticamente com a cor selecionada */
 body.tema-escuro {
-    --md-sys-color-primary: var(--theme-dark-primary, oklch(0.84 0.014 258));
-    --md-sys-color-on-primary: var(--theme-dark-on-primary, oklch(0.18 0.008 258));
-    --md-sys-color-primary-container: var(--theme-dark-primary-container, oklch(0.3 0.014 258));
-    --md-sys-color-on-primary-container: var(--theme-dark-on-primary-container, oklch(0.94 0.008 258));
+    --md-sys-color-surface: #1A1C20;
+    --md-sys-color-surface-dim: #111316;
+    --md-sys-color-surface-container-lowest: #1A1C20;
+    --md-sys-color-surface-container-low: #111316;
+    --md-sys-color-surface-container: #22252B;
+    --md-sys-color-surface-container-high: #2A2E35;
+    --md-sys-color-surface-container-highest: #343942;
 
-    --md-sys-color-surface: oklch(0.195 0.008 var(--theme-hue, 258));
-    --md-sys-color-surface-dim: oklch(0.155 0.007 var(--theme-hue, 258));
-    --md-sys-color-surface-container-lowest: oklch(0.195 0.008 var(--theme-hue, 258));
-    --md-sys-color-surface-container-low: oklch(0.155 0.007 var(--theme-hue, 258));
-    --md-sys-color-surface-container: oklch(0.235 0.009 var(--theme-hue, 258));
-    --md-sys-color-surface-container-high: oklch(0.265 0.01 var(--theme-hue, 258));
-    --md-sys-color-surface-container-highest: oklch(0.315 0.011 var(--theme-hue, 258));
+    --md-sys-color-on-surface: #F1F3F6;
+    --md-sys-color-on-surface-variant: #A6ACB8;
+    --md-sys-color-outline: #6B7280;
+    --md-sys-color-outline-variant: #2D3139;
 
-    --md-sys-color-on-surface: oklch(0.93 0.006 var(--theme-hue, 258));
-    --md-sys-color-on-surface-variant: oklch(0.73 0.01 var(--theme-hue, 258));
-    --md-sys-color-outline: oklch(0.56 0.012 var(--theme-hue, 258));
-    --md-sys-color-outline-variant: oklch(0.31 0.01 var(--theme-hue, 258));
+    /* Cor de destaque padrão no modo escuro (Azul claro legível) */
+    --md-sys-color-primary: #8AB4F8;
+    --md-sys-color-on-primary: #0D2246;
+    --md-sys-color-primary-container: #1F355C;
+    --md-sys-color-on-primary-container: #D8E6FF;
 
-    --md-sys-color-error-container: oklch(0.34 0.095 22);
-    --md-sys-color-on-error-container: oklch(0.92 0.045 22);
-    --md-sys-color-scrim: rgba(8, 10, 14, 0.56);
+    --md-sys-color-error-container: #5C1D1A;
+    --md-sys-color-on-error-container: #FCDAD7;
+    --md-sys-color-scrim: rgba(6, 8, 12, 0.62);
 
-    --md-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.28);
-    --md-elevation-modal: 0 20px 44px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32);
+    --md-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --md-elevation-modal: 0 20px 44px rgba(0, 0, 0, 0.54), 0 4px 12px rgba(0, 0, 0, 0.36);
 
     --icon-img-filter: invert(1);
     --icon-img-blend: screen;
     --icon-img-opacity: 0.78;
     --icon-img-opacity-hover: 1;
+}
+
+/* ==========================================================================
+   Paletas de Cores Secundárias / Destaque (NÃO alteram a base branca ou preta)
+   ========================================================================== */
+
+/* Cinza */
+body.tema-cinza {
+    --md-sys-color-primary: #525760;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #E4E6EB;
+    --md-sys-color-on-primary-container: #1F2227;
+}
+body.tema-escuro.tema-cinza {
+    --md-sys-color-primary: #C4C8D0;
+    --md-sys-color-on-primary: #1B1D21;
+    --md-sys-color-primary-container: #343840;
+    --md-sys-color-on-primary-container: #E8EAEE;
+}
+
+/* Azul */
+body.tema-azul {
+    --md-sys-color-primary: #2558B5;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #DCE7FC;
+    --md-sys-color-on-primary-container: #0F2B63;
+}
+body.tema-escuro.tema-azul {
+    --md-sys-color-primary: #8AB4F8;
+    --md-sys-color-on-primary: #0D2246;
+    --md-sys-color-primary-container: #1F355C;
+    --md-sys-color-on-primary-container: #D8E6FF;
+}
+
+/* Roxo */
+body.tema-roxo {
+    --md-sys-color-primary: #6649A8;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #EAE1FD;
+    --md-sys-color-on-primary-container: #2A1459;
+}
+body.tema-escuro.tema-roxo {
+    --md-sys-color-primary: #C4B0F8;
+    --md-sys-color-on-primary: #25124F;
+    --md-sys-color-primary-container: #3C2C66;
+    --md-sys-color-on-primary-container: #EDE5FF;
+}
+
+/* Amarelo */
+body.tema-amarelo {
+    --md-sys-color-primary: #8C5E0A;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #F9E5B8;
+    --md-sys-color-on-primary-container: #3D2700;
+}
+body.tema-escuro.tema-amarelo {
+    --md-sys-color-primary: #E9C16C;
+    --md-sys-color-on-primary: #332000;
+    --md-sys-color-primary-container: #4E3A13;
+    --md-sys-color-on-primary-container: #FCEBC2;
+}
+
+/* Verde */
+body.tema-verde {
+    --md-sys-color-primary: #1F6E3D;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #D2EEDC;
+    --md-sys-color-on-primary-container: #0B331A;
+}
+body.tema-escuro.tema-verde {
+    --md-sys-color-primary: #8AD0A2;
+    --md-sys-color-on-primary: #0B3019;
+    --md-sys-color-primary-container: #1E472D;
+    --md-sys-color-on-primary-container: #D4F1DE;
+}
+
+/* Vermelho */
+body.tema-vermelho {
+    --md-sys-color-primary: #B02E26;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #FADCD9;
+    --md-sys-color-on-primary-container: #4A0E0A;
+}
+body.tema-escuro.tema-vermelho {
+    --md-sys-color-primary: #F2A29B;
+    --md-sys-color-on-primary: #4A0F0B;
+    --md-sys-color-primary-container: #5C221E;
+    --md-sys-color-on-primary-container: #FDE0DD;
 }
 
 /* ==========================================================================
