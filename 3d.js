@@ -8,6 +8,18 @@
     const canvas = document.getElementById("bg-particles");
     if (!canvas) return;
 
+    // Garante posicionamento fixo de fundo mesmo antes ou sem CSS em cache
+    Object.assign(canvas.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        width: "100%",
+        height: "100%",
+        zIndex: "0",
+        pointerEvents: "none",
+        display: "block",
+    });
+
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const isCompactViewport = window.innerWidth < 640;
 
@@ -21,12 +33,17 @@
     );
     camera.position.z = 26;
 
-    const renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: "low-power",
-    });
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: "low-power",
+        });
+    } catch {
+        return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.setClearColor(0x000000, 0);

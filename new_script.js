@@ -37,12 +37,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Troca de temas
     const temas = [
-        { id: "#tema_preto", classe: "tema-preto", themeColor: "#16171A" },
-        { id: "#tema_azul", classe: "tema-azul", themeColor: "#EFF4FC" },
-        { id: "#tema_roxo", classe: "tema-roxo", themeColor: "#F7F2FA" },
-        { id: "#tema_amarelo", classe: "tema-amarelo", themeColor: "#FCF8F0" },
-        { id: "#tema_verde", classe: "tema-verde", themeColor: "#F1F8F3" },
-        { id: "#tema_vermelho", classe: "tema-vermelho", themeColor: "#FDF4F3" },
+        { id: "#tema_preto", classe: "tema-preto", themeColor: "#131417" },
+        { id: "#tema_azul", classe: "tema-azul", themeColor: "#E8EEF9" },
+        { id: "#tema_roxo", classe: "tema-roxo", themeColor: "#F0ECF6" },
+        { id: "#tema_amarelo", classe: "tema-amarelo", themeColor: "#F4EFE3" },
+        { id: "#tema_verde", classe: "tema-verde", themeColor: "#EAF3EC" },
+        { id: "#tema_vermelho", classe: "tema-vermelho", themeColor: "#F5ECEA" },
     ];
 
     const classesTema = temas.map((t) => t.classe);
