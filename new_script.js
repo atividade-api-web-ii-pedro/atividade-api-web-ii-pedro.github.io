@@ -1,108 +1,42 @@
 /**
  * new_script.js
- * Funções exclusivamente de design e interação de interface (UI):
- * - Abertura e fechamento dos modais / bottom sheets
- * - Troca visual de temas Material You (cores e meta theme-color mobile)
+ * - Abertura e fechamento dos modais (travando o scroll do fundo)
+ * - Troca visual de temas
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-    /* ======================================================================
-       1. Controle visual dos Modais / Bottom Sheets
-       ====================================================================== */
-
-    const modais = {
-        adicionar: document.querySelector("#adionando_tarefa"),
-        config: document.querySelector("#Configuracoes"),
-        compartilhar: document.querySelector("#compartilhando"),
-        tema: document.querySelector("#edicao"),
-    };
-
-    const gatilhosAbrir = [
-        { botao: "#adicionar_tarefa", modal: modais.adicionar, focoInicial: "#adiciona_nome" },
-        { botao: "#botao_config", modal: modais.config },
-        { botao: "#compartihar_tudo", modal: modais.compartilhar },
-        { botao: "#editar_tema", modal: modais.tema },
+    const modais = [
+        { modal: "#adionando_tarefa", abrir: "#adicionar_tarefa", fechar: "#fecha_adiconar_tarefa" },
+        { modal: "#Configuracoes", abrir: "#botao_config", fechar: "#fecha_configuracoes" },
+        { modal: "#compartilhando", abrir: "#compartihar_tudo", fechar: "#fecha_compartilhamento" },
+        { modal: "#edicao", abrir: "#editar_tema", fechar: "#fecha_edicao" },
     ];
 
-    const gatilhosFechar = [
-        { botao: "#fecha_adiconar_tarefa", modal: modais.adicionar },
-        { botao: "#fecha_configuracoes", modal: modais.config },
-        { botao: "#fecha_compartilhamento", modal: modais.compartilhar },
-        { botao: "#fecha_edicao", modal: modais.tema },
-    ];
-
-    function atualizarScrollPagina() {
-        const algumAberto = Object.values(modais).some(
-            (modal) => modal && modal.classList.contains("ativo")
+    function atualizarScroll() {
+        const algumAberto = modais.some(({ modal }) =>
+            document.querySelector(modal)?.classList.contains("ativo")
         );
         document.body.style.overflow = algumAberto ? "hidden" : "";
     }
 
-    function abrirModal(modal, seletorFoco) {
-        if (!modal) return;
-        fecharTodosModais();
-        modal.classList.add("ativo");
-        atualizarScrollPagina();
-
-        if (seletorFoco) {
-            const campo = modal.querySelector(seletorFoco);
-            if (campo) {
-                requestAnimationFrame(() => campo.focus());
-            }
-        }
+    function abrirModal(seletor) {
+        modais.forEach(({ modal }) => document.querySelector(modal)?.classList.remove("ativo"));
+        document.querySelector(seletor)?.classList.add("ativo");
+        atualizarScroll();
     }
 
-    function fecharModal(modal) {
-        if (!modal) return;
-        modal.classList.remove("ativo");
-        atualizarScrollPagina();
+    function fecharModal(seletor) {
+        document.querySelector(seletor)?.classList.remove("ativo");
+        atualizarScroll();
     }
 
-    function fecharTodosModais() {
-        Object.values(modais).forEach((modal) => {
-            if (modal) modal.classList.remove("ativo");
-        });
-        atualizarScrollPagina();
-    }
-
-    // Botões que abrem cada modal
-    gatilhosAbrir.forEach(({ botao, modal, focoInicial }) => {
-        const elementoBotao = document.querySelector(botao);
-        if (elementoBotao && modal) {
-            elementoBotao.addEventListener("click", () => abrirModal(modal, focoInicial));
-        }
+    modais.forEach(({ modal, abrir, fechar }) => {
+        document.querySelector(abrir)?.addEventListener("click", () => abrirModal(modal));
+        document.querySelector(fechar)?.addEventListener("click", () => fecharModal(modal));
     });
 
-    // Botões "X" que fecham cada modal
-    gatilhosFechar.forEach(({ botao, modal }) => {
-        const elementoBotao = document.querySelector(botao);
-        if (elementoBotao && modal) {
-            elementoBotao.addEventListener("click", () => fecharModal(modal));
-        }
-    });
-
-    // Fechar ao clicar fora do card (no fundo escuro do overlay)
-    Object.values(modais).forEach((modal) => {
-        if (!modal) return;
-        modal.addEventListener("click", (evento) => {
-            if (evento.target === modal) {
-                fecharModal(modal);
-            }
-        });
-    });
-
-    // Fechar com a tecla Escape
-    document.addEventListener("keydown", (evento) => {
-        if (evento.key === "Escape") {
-            fecharTodosModais();
-        }
-    });
-
-    /* ======================================================================
-       2. Troca visual de Temas (Material You)
-       ====================================================================== */
-
-    const temasDisponiveis = [
+    // Troca de temas
+    const temas = [
         { id: "#tema_preto", classe: "tema-preto", themeColor: "#16171A" },
         { id: "#tema_azul", classe: "tema-azul", themeColor: "#EFF4FC" },
         { id: "#tema_roxo", classe: "tema-roxo", themeColor: "#F7F2FA" },
@@ -111,33 +45,27 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "#tema_vermelho", classe: "tema-vermelho", themeColor: "#FDF4F3" },
     ];
 
-    const todasClassesTema = temasDisponiveis.map((t) => t.classe);
+    const classesTema = temas.map((t) => t.classe);
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
 
-    function aplicarTemaVisual(temaSelecionado, botaoAtivo) {
-        document.body.classList.remove(...todasClassesTema);
-        document.body.classList.add(temaSelecionado.classe);
+    temas.forEach((tema) => {
+        const botao = document.querySelector(tema.id);
+        if (!botao) return;
 
-        if (metaThemeColor) {
-            metaThemeColor.setAttribute("content", temaSelecionado.themeColor);
-        }
+        botao.addEventListener("click", () => {
+            document.body.classList.remove(...classesTema);
+            document.body.classList.add(tema.classe);
+            if (metaThemeColor) metaThemeColor.setAttribute("content", tema.themeColor);
 
-        temasDisponiveis.forEach(({ id }) => {
-            const btn = document.querySelector(id);
-            if (!btn) return;
-            const ehAtivo = btn === botaoAtivo;
-            btn.classList.toggle("tema-ativo", ehAtivo);
-            btn.setAttribute("aria-pressed", String(ehAtivo));
-        });
-    }
+            temas.forEach(({ id }) => {
+                const btn = document.querySelector(id);
+                if (!btn) return;
+                const ativo = btn === botao;
+                btn.classList.toggle("tema-ativo", ativo);
+                btn.setAttribute("aria-pressed", String(ativo));
+            });
 
-    temasDisponiveis.forEach((tema) => {
-        const botaoTema = document.querySelector(tema.id);
-        if (!botaoTema) return;
-
-        botaoTema.addEventListener("click", () => {
-            aplicarTemaVisual(tema, botaoTema);
-            fecharModal(modais.tema);
+            fecharModal("#edicao");
         });
     });
 });

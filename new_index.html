@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#F3F5F8">
     <title>To-Do List</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <canvas id="bg-particles" aria-hidden="true"></canvas>
+
     <main class="app-shell">
         <div class="app-card">
             <section id="cabecalho" aria-label="Cabeçalho da lista de tarefas">
@@ -19,7 +21,7 @@
                         <div class="app-marca" aria-hidden="true">
                             <span class="app-marca-icone"></span>
                         </div>
-                        <span class="top-bar-subtitulo">TODAS AS TAREFAS</span>
+                        <span class="top-bar-subtitulo">Todas as tarefas</span>
                         <div class="top-bar-acoes">
                             <button type="button" id="editar_tema" class="icon-btn" title="Alterar tema" aria-label="Alterar tema">
                                 <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -38,10 +40,7 @@
                     </div>
 
                     <div class="header-principal">
-                        <div class="header-titulo-grupo">
-                            <h1 id="titulo_pagina">To Do's</h1>
-                            <p class="header-subtitulo">Organize o seu dia com leveza</p>
-                        </div>
+                        <h1 id="titulo_pagina">To Do's</h1>
                         <button type="button" id="adicionar_tarefa" class="btn-add-fab" title="Adicionar nova tarefa" aria-label="Adicionar nova tarefa">
                             <span aria-hidden="true">+</span>
                         </button>
@@ -64,7 +63,7 @@
                     <div class="modal-body">
                         <div class="m3-field">
                             <label for="adiciona_nome">Adicionar Nome</label>
-                            <input type="text" name="nome" id="adiciona_nome" placeholder="Ex: Revisar atividade de Web II" autocomplete="off">
+                            <input type="text" name="nome" id="adiciona_nome" placeholder="Ex.: Revisar atividade de Web II" autocomplete="off">
                         </div>
 
                         <div class="m3-field">
@@ -119,12 +118,7 @@
                 <div class="modal-card">
                     <div class="sheet-handle" aria-hidden="true"></div>
                     <div class="modal-header">
-                        <div class="modal-titulo-com-icone">
-                            <span class="modal-icone-badge" aria-hidden="true">
-                                <img src="imagens/img-compartilhamento.png" alt="" class="icon-img">
-                            </span>
-                            <h3 id="titulo_compartilhar">Compartilhar tarefas</h3>
-                        </div>
+                        <h3 id="titulo_compartilhar">Compartilhar tarefas</h3>
                         <button type="button" id="fecha_compartilhamento" class="btn-fechar" aria-label="Fechar compartilhamento">✕</button>
                     </div>
 
@@ -154,7 +148,7 @@
                     </div>
 
                     <div class="modal-body">
-                        <p class="modal-subtitulo">Escolha uma paleta inspirada no Material You</p>
+                        <p class="modal-subtitulo">Escolha a paleta de cores da interface</p>
                         <div class="temas-grid">
                             <button type="button" id="tema_preto" class="tema-opcao">
                                 <span class="tema-swatch swatch-preto" aria-hidden="true"></span>
@@ -186,6 +180,9 @@
             </section>
         </div>
     </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+    <script src="3d.js"></script>
     <script src="new_script.js"></script>
     <script src="script.js"></script>
 </body>

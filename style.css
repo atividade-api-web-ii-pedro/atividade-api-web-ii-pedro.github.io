@@ -1,162 +1,212 @@
 /* ==========================================================================
-   Material Design 3 (m3.material.io) + Clean Minimal Task App Reference
-   Design Tokens & Dynamic Color Themes
+   Material Design 3 (m3.material.io) — Tonal Surfaces, State Layers & OKLCH
+   Refined with restrained product-UI typography, grouping, and contrast
    ========================================================================== */
 
 :root {
-    /* M3 Color Roles — Default (Clean Neutral + Modern Blue Accent) */
-    --md-sys-color-primary: #1A73E8;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #D3E3FD;
-    --md-sys-color-on-primary-container: #041E49;
+    /* M3 Color Roles — Padrão (Mineral Slate / Cobalt contido em OKLCH) */
+    --md-sys-color-primary: oklch(0.47 0.135 258);
+    --md-sys-color-on-primary: oklch(0.99 0.004 258);
+    --md-sys-color-primary-container: oklch(0.915 0.036 258);
+    --md-sys-color-on-primary-container: oklch(0.24 0.065 258);
 
-    --md-sys-color-secondary: #535E71;
-    --md-sys-color-on-secondary: #FFFFFF;
-    --md-sys-color-secondary-container: #E8EEF9;
-    --md-sys-color-on-secondary-container: #131C2B;
+    --md-sys-color-secondary: oklch(0.45 0.025 258);
+    --md-sys-color-on-secondary: oklch(0.99 0.003 258);
+    --md-sys-color-secondary-container: oklch(0.93 0.015 258);
+    --md-sys-color-on-secondary-container: oklch(0.24 0.022 258);
 
-    --md-sys-color-surface: #FFFFFF;
-    --md-sys-color-surface-dim: #E6E9EF;
-    --md-sys-color-surface-container-lowest: #FFFFFF;
-    --md-sys-color-surface-container-low: #F4F6FA;
-    --md-sys-color-surface-container: #EEF1F6;
-    --md-sys-color-surface-container-high: #E7ECF3;
-    --md-sys-color-surface-container-highest: #DFE5EE;
+    --md-sys-color-surface: oklch(0.988 0.004 258);
+    --md-sys-color-surface-dim: oklch(0.925 0.01 258);
+    --md-sys-color-surface-container-lowest: oklch(0.996 0.002 258);
+    --md-sys-color-surface-container-low: oklch(0.958 0.008 258);
+    --md-sys-color-surface-container: oklch(0.938 0.01 258);
+    --md-sys-color-surface-container-high: oklch(0.916 0.012 258);
+    --md-sys-color-surface-container-highest: oklch(0.892 0.014 258);
 
-    --md-sys-color-on-surface: #1A1C1E;
-    --md-sys-color-on-surface-variant: #5E6470;
-    --md-sys-color-outline: #C4C7CF;
-    --md-sys-color-outline-variant: #E5E8EF;
-    --md-sys-color-error-container: #FFDAD6;
-    --md-sys-color-on-error-container: #93000A;
-    --md-sys-color-scrim: rgba(15, 23, 42, 0.42);
-    --md-sys-color-accent-dot: #EF4444;
+    --md-sys-color-on-surface: oklch(0.21 0.014 258);
+    --md-sys-color-on-surface-variant: oklch(0.44 0.016 258);
+    --md-sys-color-outline: oklch(0.57 0.014 258);
+    --md-sys-color-outline-variant: oklch(0.865 0.012 258);
 
-    /* Category Accent Pills (inspired by reference) */
-    --pill-yellow: #FACC15;
-    --pill-pink: #F43F5E;
-    --pill-blue: #3B82F6;
-    --pill-green: #22C55E;
+    --md-sys-color-error-container: oklch(0.92 0.048 22);
+    --md-sys-color-on-error-container: oklch(0.35 0.13 22);
+    --md-sys-color-scrim: rgba(15, 19, 28, 0.36);
+    --md-sys-color-accent-dot: oklch(0.59 0.18 24);
+
+    /* Category Accent Pills (contidas e legíveis) */
+    --pill-yellow: oklch(0.78 0.14 86);
+    --pill-pink: oklch(0.62 0.17 14);
+    --pill-blue: oklch(0.58 0.15 254);
+    --pill-green: oklch(0.6 0.14 150);
 
     /* M3 Shape Scale */
     --md-sys-shape-corner-small: 8px;
-    --md-sys-shape-corner-medium: 14px;
-    --md-sys-shape-corner-large: 20px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
     --md-sys-shape-corner-extra-large: 28px;
     --md-sys-shape-corner-full: 9999px;
 
-    /* M3 Typography */
-    --font-display: 'Plus Jakarta Sans', 'Roboto', system-ui, -apple-system, sans-serif;
-    --font-body: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Tipografia unificada para Product UI */
+    --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-    /* M3 Elevation Shadows */
-    --md-elevation-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px 1px rgba(15, 23, 42, 0.04);
-    --md-elevation-2: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-    --md-elevation-3: 0 12px 36px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
-    --md-elevation-modal: 0 24px 60px rgba(15, 23, 42, 0.22), 0 8px 20px rgba(15, 23, 42, 0.1);
+    /* M3 Elevation Levels (sutil e ancorada) */
+    --md-elevation-1: 0 1px 2px rgba(15, 20, 30, 0.06), 0 1px 3px rgba(15, 20, 30, 0.04);
+    --md-elevation-2: 0 2px 6px rgba(15, 20, 30, 0.07), 0 1px 2px rgba(15, 20, 30, 0.05);
+    --md-elevation-3: 0 10px 28px rgba(15, 20, 30, 0.07), 0 2px 8px rgba(15, 20, 30, 0.04);
+    --md-elevation-modal: 0 18px 40px rgba(15, 20, 30, 0.18), 0 4px 12px rgba(15, 20, 30, 0.08);
 
-    /* Icon image blending for light/dark themes (PNG with white background) */
+    /* Tratamento do ícone PNG com fundo branco nos temas claros e escuros */
     --icon-img-filter: none;
     --icon-img-blend: multiply;
     --icon-img-opacity: 0.72;
-    --icon-img-opacity-hover: 1;
+    --icon-img-opacity-hover: 0.96;
 
-    /* Motion */
+    /* M3 Motion Easing */
     --md-motion-standard: cubic-bezier(0.2, 0, 0, 1);
-    --md-motion-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --md-motion-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
 /* ==========================================================================
-   Material You Dynamic Theme Presets (use via body.tema-* or data-tema)
+   Material You Dynamic Theme Presets — Derivação tonal completa em OKLCH
    ========================================================================== */
 
+/* Preto: Grafite monocromático mineral (sem preto puro #000 nem roxo genérico) */
 body.tema-preto,
 body[data-tema="preto"] {
-    --md-sys-color-primary: #D0BCFF;
-    --md-sys-color-on-primary: #211047;
-    --md-sys-color-primary-container: #2F2A3D;
-    --md-sys-color-on-primary-container: #EDE7FF;
+    --md-sys-color-primary: oklch(0.87 0.012 255);
+    --md-sys-color-on-primary: oklch(0.18 0.008 255);
+    --md-sys-color-primary-container: oklch(0.3 0.012 255);
+    --md-sys-color-on-primary-container: oklch(0.94 0.008 255);
 
-    --md-sys-color-surface: #16171A;
-    --md-sys-color-surface-dim: #0E0F12;
-    --md-sys-color-surface-container-lowest: #16171A;
-    --md-sys-color-surface-container-low: #0F1013;
-    --md-sys-color-surface-container: #1F2126;
-    --md-sys-color-surface-container-high: #282B31;
-    --md-sys-color-surface-container-highest: #32363E;
+    --md-sys-color-surface: oklch(0.195 0.007 260);
+    --md-sys-color-surface-dim: oklch(0.155 0.006 260);
+    --md-sys-color-surface-container-lowest: oklch(0.195 0.007 260);
+    --md-sys-color-surface-container-low: oklch(0.155 0.006 260);
+    --md-sys-color-surface-container: oklch(0.235 0.008 260);
+    --md-sys-color-surface-container-high: oklch(0.265 0.009 260);
+    --md-sys-color-surface-container-highest: oklch(0.315 0.01 260);
 
-    --md-sys-color-on-surface: #F1F2F6;
-    --md-sys-color-on-surface-variant: #A6ACB8;
-    --md-sys-color-outline: #4B505C;
-    --md-sys-color-outline-variant: #2A2D35;
-    --md-sys-color-error-container: #93000A;
-    --md-sys-color-on-error-container: #FFDAD6;
-    --md-sys-color-scrim: rgba(0, 0, 0, 0.65);
+    --md-sys-color-on-surface: oklch(0.93 0.006 260);
+    --md-sys-color-on-surface-variant: oklch(0.73 0.009 260);
+    --md-sys-color-outline: oklch(0.56 0.01 260);
+    --md-sys-color-outline-variant: oklch(0.31 0.009 260);
 
-    --md-elevation-3: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.35);
+    --md-sys-color-error-container: oklch(0.34 0.095 22);
+    --md-sys-color-on-error-container: oklch(0.92 0.045 22);
+    --md-sys-color-scrim: rgba(8, 10, 14, 0.56);
+
+    --md-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.28);
+    --md-elevation-modal: 0 20px 44px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32);
+
     --icon-img-filter: invert(1);
     --icon-img-blend: screen;
-    --icon-img-opacity: 0.82;
+    --icon-img-opacity: 0.78;
     --icon-img-opacity-hover: 1;
 }
 
+/* Azul: Material 3 Ocean Slate */
 body.tema-azul,
 body[data-tema="azul"] {
-    --md-sys-color-primary: #0B57D0;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #D3E3FD;
-    --md-sys-color-on-primary-container: #041E49;
-    --md-sys-color-surface-container-low: #EFF4FC;
-    --md-sys-color-surface-container: #E7EFFB;
-    --md-sys-color-surface-container-high: #DCE7F8;
+    --md-sys-color-primary: oklch(0.45 0.145 256);
+    --md-sys-color-on-primary: oklch(0.99 0.004 256);
+    --md-sys-color-primary-container: oklch(0.9 0.048 256);
+    --md-sys-color-on-primary-container: oklch(0.22 0.075 256);
+
+    --md-sys-color-surface: oklch(0.985 0.007 254);
+    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 254);
+    --md-sys-color-surface-container-low: oklch(0.946 0.018 254);
+    --md-sys-color-surface-container: oklch(0.924 0.022 254);
+    --md-sys-color-surface-container-high: oklch(0.898 0.025 254);
+    --md-sys-color-surface-container-highest: oklch(0.872 0.028 254);
+
+    --md-sys-color-on-surface: oklch(0.2 0.022 254);
+    --md-sys-color-on-surface-variant: oklch(0.43 0.028 254);
+    --md-sys-color-outline: oklch(0.55 0.026 254);
+    --md-sys-color-outline-variant: oklch(0.855 0.024 254);
 }
 
+/* Roxo: Material 3 Baseline Iris contido */
 body.tema-roxo,
 body[data-tema="roxo"] {
-    --md-sys-color-primary: #6750A4;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #EADDFF;
-    --md-sys-color-on-primary-container: #21005D;
-    --md-sys-color-surface-container-low: #F7F2FA;
-    --md-sys-color-surface-container: #F3EDF7;
-    --md-sys-color-surface-container-high: #ECE6F0;
-    --md-sys-color-outline-variant: #E7E0EC;
+    --md-sys-color-primary: oklch(0.46 0.125 296);
+    --md-sys-color-on-primary: oklch(0.99 0.004 296);
+    --md-sys-color-primary-container: oklch(0.91 0.045 296);
+    --md-sys-color-on-primary-container: oklch(0.23 0.075 296);
+
+    --md-sys-color-surface: oklch(0.986 0.007 300);
+    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 300);
+    --md-sys-color-surface-container-low: oklch(0.952 0.015 300);
+    --md-sys-color-surface-container: oklch(0.932 0.018 300);
+    --md-sys-color-surface-container-high: oklch(0.908 0.022 300);
+    --md-sys-color-surface-container-highest: oklch(0.882 0.024 300);
+
+    --md-sys-color-on-surface: oklch(0.21 0.02 300);
+    --md-sys-color-on-surface-variant: oklch(0.44 0.024 300);
+    --md-sys-color-outline: oklch(0.56 0.022 300);
+    --md-sys-color-outline-variant: oklch(0.862 0.02 300);
 }
 
+/* Amarelo: Material 3 Warm Ochre / Paper */
 body.tema-amarelo,
 body[data-tema="amarelo"] {
-    --md-sys-color-primary: #946200;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #FFDEA6;
-    --md-sys-color-on-primary-container: #2F1D00;
-    --md-sys-color-surface-container-low: #FCF8F0;
-    --md-sys-color-surface-container: #F7F0E2;
-    --md-sys-color-surface-container-high: #F1E7D4;
-    --md-sys-color-outline-variant: #EAE0CE;
+    --md-sys-color-primary: oklch(0.49 0.115 74);
+    --md-sys-color-on-primary: oklch(0.99 0.006 80);
+    --md-sys-color-primary-container: oklch(0.915 0.065 82);
+    --md-sys-color-on-primary-container: oklch(0.26 0.065 72);
+
+    --md-sys-color-surface: oklch(0.986 0.009 84);
+    --md-sys-color-surface-container-lowest: oklch(0.993 0.006 84);
+    --md-sys-color-surface-container-low: oklch(0.956 0.018 84);
+    --md-sys-color-surface-container: oklch(0.935 0.022 84);
+    --md-sys-color-surface-container-high: oklch(0.91 0.026 82);
+    --md-sys-color-surface-container-highest: oklch(0.884 0.028 82);
+
+    --md-sys-color-on-surface: oklch(0.22 0.02 74);
+    --md-sys-color-on-surface-variant: oklch(0.44 0.026 74);
+    --md-sys-color-outline: oklch(0.56 0.024 76);
+    --md-sys-color-outline-variant: oklch(0.865 0.024 82);
 }
 
+/* Verde: Material 3 Botanical Sage */
 body.tema-verde,
 body[data-tema="verde"] {
-    --md-sys-color-primary: #146C2E;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #C4EED0;
-    --md-sys-color-on-primary-container: #072711;
-    --md-sys-color-surface-container-low: #F1F8F3;
-    --md-sys-color-surface-container: #E8F3EB;
-    --md-sys-color-surface-container-high: #DCECE1;
-    --md-sys-color-outline-variant: #DDE8E0;
+    --md-sys-color-primary: oklch(0.44 0.11 152);
+    --md-sys-color-on-primary: oklch(0.99 0.004 152);
+    --md-sys-color-primary-container: oklch(0.905 0.048 152);
+    --md-sys-color-on-primary-container: oklch(0.22 0.065 152);
+
+    --md-sys-color-surface: oklch(0.985 0.007 152);
+    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 152);
+    --md-sys-color-surface-container-low: oklch(0.952 0.015 152);
+    --md-sys-color-surface-container: oklch(0.932 0.018 152);
+    --md-sys-color-surface-container-high: oklch(0.906 0.022 152);
+    --md-sys-color-surface-container-highest: oklch(0.88 0.024 152);
+
+    --md-sys-color-on-surface: oklch(0.21 0.02 152);
+    --md-sys-color-on-surface-variant: oklch(0.43 0.024 152);
+    --md-sys-color-outline: oklch(0.55 0.022 152);
+    --md-sys-color-outline-variant: oklch(0.86 0.02 152);
 }
 
+/* Vermelho: Material 3 Terracotta / Rose Clay */
 body.tema-vermelho,
 body[data-tema="vermelho"] {
-    --md-sys-color-primary: #B3261E;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #FFDAD6;
-    --md-sys-color-on-primary-container: #410002;
-    --md-sys-color-surface-container-low: #FDF4F3;
-    --md-sys-color-surface-container: #F9EAE8;
-    --md-sys-color-surface-container-high: #F3DFDC;
-    --md-sys-color-outline-variant: #EEDAD7;
+    --md-sys-color-primary: oklch(0.48 0.145 24);
+    --md-sys-color-on-primary: oklch(0.99 0.004 24);
+    --md-sys-color-primary-container: oklch(0.915 0.044 24);
+    --md-sys-color-on-primary-container: oklch(0.26 0.085 24);
+
+    --md-sys-color-surface: oklch(0.986 0.007 24);
+    --md-sys-color-surface-container-lowest: oklch(0.992 0.005 24);
+    --md-sys-color-surface-container-low: oklch(0.956 0.014 24);
+    --md-sys-color-surface-container: oklch(0.936 0.018 24);
+    --md-sys-color-surface-container-high: oklch(0.912 0.021 24);
+    --md-sys-color-surface-container-highest: oklch(0.886 0.024 24);
+
+    --md-sys-color-on-surface: oklch(0.22 0.02 24);
+    --md-sys-color-on-surface-variant: oklch(0.44 0.024 24);
+    --md-sys-color-outline: oklch(0.56 0.022 24);
+    --md-sys-color-outline-variant: oklch(0.865 0.02 24);
 }
 
 /* ==========================================================================
@@ -179,13 +229,15 @@ html {
 
 body {
     min-height: 100dvh;
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     color: var(--md-sys-color-on-surface);
-    background-color: var(--md-sys-color-surface);
+    background-color: var(--md-sys-color-surface-container-low);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.28s var(--md-motion-standard), color 0.28s var(--md-motion-standard);
+    transition:
+        background-color 0.28s var(--md-motion-standard),
+        color 0.28s var(--md-motion-standard);
 }
 
 button,
@@ -208,57 +260,79 @@ button {
 }
 
 /* ==========================================================================
-   App Shell & Card Layout (Mobile-First)
+   Three.js 3D Particle Canvas Background (#bg-particles)
+   ========================================================================== */
+
+#bg-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+/* ==========================================================================
+   App Shell & M3 Elevated Surface Sheet (Mobile-First)
    ========================================================================== */
 
 .app-shell {
+    position: relative;
+    z-index: 1;
     min-height: 100dvh;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        12px
+        max(12px, env(safe-area-inset-bottom));
 }
 
 .app-card {
     width: 100%;
-    min-height: 100dvh;
+    min-height: calc(100dvh - 24px);
     background-color: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 24px;
+    box-shadow: var(--md-elevation-2);
     display: flex;
     flex-direction: column;
-    padding:
-        max(16px, env(safe-area-inset-top))
-        20px
-        max(24px, env(safe-area-inset-bottom));
-    transition: background-color 0.28s var(--md-motion-standard), box-shadow 0.28s var(--md-motion-standard);
+    padding: 18px 20px 24px;
+    transition:
+        background-color 0.28s var(--md-motion-standard),
+        border-color 0.28s var(--md-motion-standard),
+        box-shadow 0.28s var(--md-motion-standard);
 }
 
 /* ==========================================================================
-   Header (#cabecalho) — Reference Top Bar + Title & Add Action
+   Header (#cabecalho) — Top App Bar + Page Title & M3 FAB
    ========================================================================== */
 
 #cabecalho {
     width: 100%;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
 }
 
 .cabecalho-conteudo {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 }
 
-/* Top utility bar echoing the clean reference header */
 .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    min-height: 44px;
+    gap: 8px;
+    min-height: 40px;
 }
 
 .app-marca {
     width: 32px;
-    height: 40px;
+    height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
@@ -267,30 +341,29 @@ button {
 
 .app-marca-icone {
     position: relative;
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--md-sys-color-outline);
-    border-radius: 6px;
+    width: 20px;
+    height: 20px;
+    border: 1.8px solid var(--md-sys-color-outline);
+    border-radius: 5px;
     display: block;
 }
 
 .app-marca-icone::after {
     content: "";
     position: absolute;
-    top: -5px;
-    right: -5px;
-    width: 9px;
-    height: 9px;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
     border-radius: var(--md-sys-shape-corner-full);
     background-color: var(--md-sys-color-accent-dot);
     box-shadow: 0 0 0 2px var(--md-sys-color-surface-container-lowest);
 }
 
 .top-bar-subtitulo {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--md-sys-color-on-surface-variant);
     text-align: left;
@@ -303,11 +376,11 @@ button {
 .top-bar-acoes {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     flex-shrink: 0;
 }
 
-/* M3 Standard Icon Buttons (40px–44px accessible touch target) */
+/* M3 Standard Icon Button (40x40 target, M3 8%/12% state layer) */
 .icon-btn {
     width: 40px;
     height: 40px;
@@ -318,80 +391,69 @@ button {
     color: var(--md-sys-color-on-surface-variant);
     background-color: transparent;
     transition:
-        background-color 0.2s var(--md-motion-standard),
-        color 0.2s var(--md-motion-standard),
-        transform 0.15s var(--md-motion-standard);
+        background-color 0.18s var(--md-motion-standard),
+        color 0.18s var(--md-motion-standard);
 }
 
 .icon-btn:hover {
-    background-color: var(--md-sys-color-surface-container);
+    background-color: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent);
     color: var(--md-sys-color-on-surface);
 }
 
 .icon-btn:active {
-    transform: scale(0.93);
-    background-color: var(--md-sys-color-surface-container-high);
+    background-color: color-mix(in oklch, var(--md-sys-color-on-surface) 12%, transparent);
 }
 
 .icon-svg {
-    width: 21px;
-    height: 21px;
+    width: 20px;
+    height: 20px;
     fill: currentColor;
     flex-shrink: 0;
 }
 
 .icon-img {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     object-fit: contain;
     display: block;
     filter: var(--icon-img-filter);
     mix-blend-mode: var(--icon-img-blend);
     opacity: var(--icon-img-opacity);
-    transition: opacity 0.2s var(--md-motion-standard), filter 0.2s var(--md-motion-standard);
+    transition:
+        opacity 0.18s var(--md-motion-standard),
+        filter 0.24s var(--md-motion-standard);
 }
 
 .icon-btn:hover .icon-img {
     opacity: var(--icon-img-opacity-hover);
 }
 
-/* Main Header Row ("To Do's" + Add Button) */
+/* Linha principal: Título M3 Headline + FAB */
 .header-principal {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding-bottom: 16px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
-.header-titulo-grupo {
-    min-width: 0;
-}
-
 #titulo_pagina {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 6vw, 2.15rem);
+    font-size: 1.875rem;
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
     line-height: 1.15;
     color: var(--md-sys-color-on-surface);
 }
 
-.header-subtitulo {
-    margin-top: 4px;
-    font-size: 0.875rem;
-    color: var(--md-sys-color-on-surface-variant);
-}
-
-/* M3 Tonal FAB / Add Button (#adicionar_tarefa) */
+/* M3 FAB (#adicionar_tarefa) — Corner Large (16px) + State Layer */
 #adicionar_tarefa.btn-add-fab {
     width: 48px;
     height: 48px;
-    border-radius: 16px;
+    border-radius: var(--md-sys-shape-corner-large);
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     font-weight: 400;
     line-height: 1;
     display: inline-flex;
@@ -400,27 +462,33 @@ button {
     flex-shrink: 0;
     box-shadow: var(--md-elevation-1);
     transition:
-        background-color 0.2s var(--md-motion-standard),
-        color 0.2s var(--md-motion-standard),
-        box-shadow 0.2s var(--md-motion-standard),
-        transform 0.16s var(--md-motion-standard);
+        background-color 0.18s var(--md-motion-standard),
+        color 0.18s var(--md-motion-standard),
+        box-shadow 0.18s var(--md-motion-standard),
+        transform 0.14s var(--md-motion-standard);
 }
 
 #adicionar_tarefa.btn-add-fab:hover {
-    background-color: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
+    background-color: color-mix(
+        in oklch,
+        var(--md-sys-color-primary-container) 92%,
+        var(--md-sys-color-on-primary-container)
+    );
     box-shadow: var(--md-elevation-2);
-    transform: translateY(-1px);
 }
 
 #adicionar_tarefa.btn-add-fab:active {
-    transform: scale(0.94);
+    background-color: color-mix(
+        in oklch,
+        var(--md-sys-color-primary-container) 88%,
+        var(--md-sys-color-on-primary-container)
+    );
+    transform: scale(0.96);
     box-shadow: none;
 }
 
 /* ==========================================================================
-   Task List (#Tarefas / #lista_tarefas)
-   Styled to match References/img-reference.png + Material 3 List Items
+   Lista de Tarefas (#Tarefas / #lista_tarefas) — Material 3 List
    ========================================================================== */
 
 #Tarefas {
@@ -428,68 +496,72 @@ button {
     width: 100%;
     display: flex;
     flex-direction: column;
-    padding-top: 8px;
+    padding-top: 6px;
 }
 
 #lista_tarefas {
     display: flex;
     flex-direction: column;
-    gap: 6px;
     width: 100%;
     flex: 1;
 }
 
-/* Graceful M3 Empty State when no tasks exist yet */
+/* Estado vazio calmo e sem borda tracejada genérica */
 #lista_tarefas:empty {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 48px 20px;
+    padding: 56px 24px;
     margin: 12px 0;
     border-radius: var(--md-sys-shape-corner-large);
     background-color: var(--md-sys-color-surface-container-low);
-    border: 1.5px dashed var(--md-sys-color-outline-variant);
 }
 
 #lista_tarefas:empty::before {
-    content: "Nenhuma tarefa por enquanto";
-    font-family: var(--font-display);
-    font-size: 1.05rem;
+    content: "Nenhuma tarefa ainda";
+    font-size: 1rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--md-sys-color-on-surface);
     margin-bottom: 6px;
 }
 
 #lista_tarefas:empty::after {
-    content: "Toque no botão + acima para criar sua primeira tarefa.";
+    content: "Use o botão + acima para adicionar sua primeira tarefa.";
     font-size: 0.875rem;
     color: var(--md-sys-color-on-surface-variant);
-    max-width: 260px;
+    max-width: 28ch;
+    line-height: 1.5;
 }
 
-/* Reusable Task Item Styling (works for .tarefa or generic direct children) */
+/* Itens da lista de tarefas (compatível com .tarefa, div ou li) */
 #lista_tarefas > .tarefa,
 #lista_tarefas > div,
 #lista_tarefas > li {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 13px 12px;
-    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 0;
     background-color: transparent;
-    transition:
-        background-color 0.2s var(--md-motion-standard),
-        opacity 0.2s var(--md-motion-standard),
-        transform 0.18s var(--md-motion-standard);
+    transition: background-color 0.18s var(--md-motion-standard);
+}
+
+#lista_tarefas > .tarefa:last-child,
+#lista_tarefas > div:last-child,
+#lista_tarefas > li:last-child {
+    border-bottom: none;
 }
 
 #lista_tarefas > .tarefa:hover,
 #lista_tarefas > div:hover,
 #lista_tarefas > li:hover {
-    background-color: var(--md-sys-color-surface-container-low);
+    background-color: color-mix(in oklch, var(--md-sys-color-on-surface) 4%, transparent);
+    border-radius: var(--md-sys-shape-corner-medium);
 }
 
-/* Circular Checkbox (just like References/img-reference.png) */
+/* Checkbox circular limpo */
 #lista_tarefas input[type="checkbox"],
 .tarefa-check {
     appearance: none;
@@ -497,29 +569,29 @@ button {
     width: 22px;
     height: 22px;
     min-width: 22px;
-    margin-top: 2px;
+    margin-top: 1px;
     border-radius: var(--md-sys-shape-corner-full);
-    border: 1.8px solid var(--md-sys-color-outline);
+    border: 1.75px solid var(--md-sys-color-outline);
     background-color: transparent;
     cursor: pointer;
     display: inline-grid;
     place-items: center;
     transition:
-        background-color 0.2s var(--md-motion-standard),
-        border-color 0.2s var(--md-motion-standard),
-        transform 0.15s var(--md-motion-standard);
+        background-color 0.18s var(--md-motion-standard),
+        border-color 0.18s var(--md-motion-standard);
 }
 
 #lista_tarefas input[type="checkbox"]:hover,
 .tarefa-check:hover {
     border-color: var(--md-sys-color-primary);
+    background-color: color-mix(in oklch, var(--md-sys-color-primary) 8%, transparent);
 }
 
 #lista_tarefas input[type="checkbox"]:checked,
 .tarefa-check.checked,
 .tarefa.concluida .tarefa-check {
-    background-color: var(--md-sys-color-outline);
-    border-color: var(--md-sys-color-outline);
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
 }
 
 #lista_tarefas input[type="checkbox"]:checked::after,
@@ -528,57 +600,58 @@ button {
     content: "";
     width: 5px;
     height: 9px;
-    border: solid var(--md-sys-color-surface);
+    border: solid var(--md-sys-color-on-primary);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg) translate(-1px, -1px);
 }
 
-/* Task Content */
+/* Conteúdo da tarefa */
 .tarefa-conteudo {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
 }
 
 .tarefa-titulo,
 #lista_tarefas h3,
 #lista_tarefas h4 {
-    font-size: 1rem;
+    font-size: 0.96875rem;
     font-weight: 500;
     color: var(--md-sys-color-on-surface);
     line-height: 1.4;
     word-break: break-word;
-    transition: color 0.2s var(--md-motion-standard);
+    transition: color 0.18s var(--md-motion-standard);
 }
 
 .tarefa-descricao,
 #lista_tarefas p {
-    font-size: 0.875rem;
+    font-size: 0.84375rem;
     color: var(--md-sys-color-on-surface-variant);
     line-height: 1.45;
     word-break: break-word;
+    max-width: 56ch;
 }
 
-/* Completed Task State (matching muted strikethrough in reference) */
+/* Tarefa concluída */
 .tarefa.concluida .tarefa-titulo,
 .tarefa.concluida .tarefa-descricao {
     color: var(--md-sys-color-outline);
     text-decoration: line-through;
 }
 
-/* Tiny Colored Accent Pills under tasks (reference detail) */
+/* Indicadores sutis de categoria */
 .tarefa-tags {
     display: flex;
     align-items: center;
     gap: 5px;
-    margin-top: 2px;
+    margin-top: 3px;
 }
 
 .tarefa-tag {
     width: 14px;
-    height: 3.5px;
+    height: 3px;
     border-radius: var(--md-sys-shape-corner-full);
     display: inline-block;
 }
@@ -588,39 +661,42 @@ button {
 .tarefa-tag.azul    { background-color: var(--pill-blue); }
 .tarefa-tag.verde   { background-color: var(--pill-green); }
 
-/* Metadata Pill Chip (e.g. time / status chip like "3:30 PM" in reference) */
+/* Chip de metadados com números tabulares */
 .tarefa-chip {
     display: inline-flex;
     align-items: center;
-    padding: 2px 9px;
-    border-radius: var(--md-sys-shape-corner-full);
+    padding: 2px 8px;
+    border-radius: var(--md-sys-shape-corner-small);
     border: 1px solid var(--md-sys-color-outline-variant);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--md-sys-color-on-surface-variant);
     white-space: nowrap;
 }
 
-/* Task Action Buttons (Delete ×, Speak, etc.) */
+/* Ações da tarefa */
 .tarefa-acoes {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     margin-left: auto;
     flex-shrink: 0;
 }
 
 .btn-remover-tarefa {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: var(--md-sys-shape-corner-full);
-    background-color: var(--md-sys-color-surface-container-high);
+    background-color: transparent;
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.8rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s var(--md-motion-standard), color 0.2s var(--md-motion-standard);
+    transition:
+        background-color 0.18s var(--md-motion-standard),
+        color 0.18s var(--md-motion-standard);
 }
 
 .btn-remover-tarefa:hover {
@@ -629,8 +705,7 @@ button {
 }
 
 /* ==========================================================================
-   Material 3 Modals & Mobile Bottom Sheets
-   Works with style.display = "block"/"flex", .ativo/.aberto, or :target
+   Material 3 Modals & Bottom Sheets (Scrim limpo, sem glassmorphism)
    ========================================================================== */
 
 .modal-overlay {
@@ -639,9 +714,7 @@ button {
     inset: 0;
     z-index: 100;
     background-color: var(--md-sys-color-scrim);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    animation: fadeIn 0.2s var(--md-motion-standard);
+    animation: fadeIn 0.18s var(--md-motion-standard);
 }
 
 .modal-overlay.ativo,
@@ -659,24 +732,24 @@ button {
     width: 100%;
     max-height: 88dvh;
     overflow-y: auto;
-    background-color: var(--md-sys-color-surface-container-lowest);
+    background-color: var(--md-sys-color-surface-container-low);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
     padding: 12px 24px max(28px, env(safe-area-inset-bottom));
     box-shadow: var(--md-elevation-modal);
     display: flex;
     flex-direction: column;
     gap: 20px;
-    animation: slideUpSheet 0.28s var(--md-motion-emphasized);
+    animation: slideUpSheet 0.24s var(--md-motion-emphasized-decelerate);
 }
 
-/* M3 Bottom Sheet Drag Handle */
 .sheet-handle {
-    width: 36px;
+    width: 32px;
     height: 4px;
     border-radius: var(--md-sys-shape-corner-full);
     background-color: var(--md-sys-color-outline);
-    opacity: 0.45;
-    margin: 0 auto 4px;
+    opacity: 0.4;
+    margin: 0 auto 2px;
     flex-shrink: 0;
 }
 
@@ -688,58 +761,43 @@ button {
 }
 
 .modal-header h3 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
     color: var(--md-sys-color-on-surface);
 }
 
-.modal-titulo-com-icone {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.modal-icone-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background-color: var(--md-sys-color-primary-container);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
 .modal-subtitulo {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     color: var(--md-sys-color-on-surface-variant);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .btn-fechar {
     width: 36px;
     height: 36px;
     border-radius: var(--md-sys-shape-corner-full);
-    background-color: var(--md-sys-color-surface-container);
+    background-color: transparent;
     color: var(--md-sys-color-on-surface-variant);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: background-color 0.2s var(--md-motion-standard), color 0.2s var(--md-motion-standard), transform 0.15s;
+    transition:
+        background-color 0.18s var(--md-motion-standard),
+        color 0.18s var(--md-motion-standard);
 }
 
 .btn-fechar:hover {
-    background-color: var(--md-sys-color-surface-container-high);
+    background-color: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent);
     color: var(--md-sys-color-on-surface);
 }
 
 .btn-fechar:active {
-    transform: scale(0.92);
+    background-color: color-mix(in oklch, var(--md-sys-color-on-surface) 12%, transparent);
 }
 
 .modal-body {
@@ -751,12 +809,12 @@ button {
 .modal-footer {
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 10px;
     padding-top: 4px;
 }
 
 /* ==========================================================================
-   Material 3 Text Fields (#adionando_tarefa)
+   Material 3 Outlined Text Fields (#adionando_tarefa)
    ========================================================================== */
 
 .m3-field {
@@ -766,7 +824,7 @@ button {
 }
 
 .m3-field label {
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     color: var(--md-sys-color-on-surface-variant);
     padding-left: 2px;
@@ -774,74 +832,80 @@ button {
 
 .m3-field input[type="text"] {
     width: 100%;
-    min-height: 52px;
-    padding: 14px 16px;
-    font-size: 1rem; /* Prevents iOS Safari auto-zoom */
+    min-height: 50px;
+    padding: 13px 16px;
+    font-size: 1rem;
     color: var(--md-sys-color-on-surface);
-    background-color: var(--md-sys-color-surface-container-low);
-    border: 1.5px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline);
     border-radius: var(--md-sys-shape-corner-medium);
     transition:
-        border-color 0.2s var(--md-motion-standard),
-        background-color 0.2s var(--md-motion-standard),
-        box-shadow 0.2s var(--md-motion-standard);
+        border-color 0.18s var(--md-motion-standard),
+        box-shadow 0.18s var(--md-motion-standard);
 }
 
 .m3-field input[type="text"]::placeholder {
     color: var(--md-sys-color-on-surface-variant);
-    opacity: 0.7;
+    opacity: 0.65;
 }
 
 .m3-field input[type="text"]:hover {
-    border-color: var(--md-sys-color-outline);
+    border-color: var(--md-sys-color-on-surface);
 }
 
+/* Foco M3 autêntico: borda 2px sólida sem halo luminoso */
 .m3-field input[type="text"]:focus {
     outline: none;
-    background-color: var(--md-sys-color-surface);
     border-color: var(--md-sys-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
 }
 
 /* ==========================================================================
-   Material 3 Buttons (Filled, Tonal, Outlined)
+   Material 3 Buttons (Filled, Tonal, Outlined) — State Layers
    ========================================================================== */
 
 .btn-m3-filled,
 .btn-m3-tonal,
 .btn-m3-outlined {
-    min-height: 48px;
-    padding: 12px 24px;
+    min-height: 44px;
+    padding: 10px 24px;
     border-radius: var(--md-sys-shape-corner-full);
-    font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     width: 100%;
     transition:
-        background-color 0.2s var(--md-motion-standard),
-        border-color 0.2s var(--md-motion-standard),
-        box-shadow 0.2s var(--md-motion-standard),
-        transform 0.15s var(--md-motion-standard);
+        background-color 0.18s var(--md-motion-standard),
+        border-color 0.18s var(--md-motion-standard),
+        box-shadow 0.18s var(--md-motion-standard),
+        transform 0.12s var(--md-motion-standard);
 }
 
 .btn-m3-filled {
     background-color: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
-    box-shadow: var(--md-elevation-1);
 }
 
 .btn-m3-filled:hover {
-    filter: brightness(1.06);
-    box-shadow: var(--md-elevation-2);
+    background-color: color-mix(
+        in oklch,
+        var(--md-sys-color-primary) 92%,
+        var(--md-sys-color-on-primary)
+    );
+    box-shadow: var(--md-elevation-1);
 }
 
 .btn-m3-filled:active {
-    transform: scale(0.98);
+    background-color: color-mix(
+        in oklch,
+        var(--md-sys-color-primary) 88%,
+        var(--md-sys-color-on-primary)
+    );
+    transform: scale(0.985);
     box-shadow: none;
 }
 
@@ -851,26 +915,36 @@ button {
 }
 
 .btn-m3-tonal:hover {
-    filter: brightness(0.96);
+    background-color: color-mix(
+        in oklch,
+        var(--md-sys-color-primary-container) 92%,
+        var(--md-sys-color-on-primary-container)
+    );
 }
 
 .btn-m3-tonal:active {
-    transform: scale(0.98);
+    background-color: color-mix(
+        in oklch,
+        var(--md-sys-color-primary-container) 88%,
+        var(--md-sys-color-on-primary-container)
+    );
+    transform: scale(0.985);
 }
 
 .btn-m3-outlined {
     background-color: transparent;
     color: var(--md-sys-color-primary);
-    border: 1.5px solid var(--md-sys-color-outline);
+    border: 1px solid var(--md-sys-color-outline);
 }
 
 .btn-m3-outlined:hover {
-    background-color: var(--md-sys-color-surface-container-low);
+    background-color: color-mix(in oklch, var(--md-sys-color-primary) 8%, transparent);
     border-color: var(--md-sys-color-primary);
 }
 
 .btn-m3-outlined:active {
-    transform: scale(0.98);
+    background-color: color-mix(in oklch, var(--md-sys-color-primary) 12%, transparent);
+    transform: scale(0.985);
 }
 
 /* ==========================================================================
@@ -878,7 +952,7 @@ button {
    ========================================================================== */
 
 .config-lista {
-    gap: 8px;
+    gap: 6px;
 }
 
 .config-item {
@@ -887,9 +961,10 @@ button {
     justify-content: space-between;
     gap: 16px;
     padding: 14px 16px;
-    border-radius: var(--md-sys-shape-corner-medium);
-    background-color: var(--md-sys-color-surface-container-low);
-    transition: background-color 0.2s var(--md-motion-standard);
+    border-radius: var(--md-sys-shape-corner-large);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    transition: background-color 0.18s var(--md-motion-standard);
 }
 
 .config-item:hover {
@@ -905,17 +980,17 @@ button {
 }
 
 .config-titulo {
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     color: var(--md-sys-color-on-surface);
 }
 
 .config-descricao {
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     color: var(--md-sys-color-on-surface-variant);
 }
 
-/* Authentic Material Design 3 Switch */
+/* Material Design 3 Switch (52x32, handle 16px -> 24px) */
 .m3-switch {
     appearance: none;
     -webkit-appearance: none;
@@ -928,8 +1003,8 @@ button {
     border: 2px solid var(--md-sys-color-outline);
     cursor: pointer;
     transition:
-        background-color 0.22s var(--md-motion-standard),
-        border-color 0.22s var(--md-motion-standard);
+        background-color 0.2s var(--md-motion-standard),
+        border-color 0.2s var(--md-motion-standard);
 }
 
 .m3-switch::before {
@@ -943,10 +1018,10 @@ button {
     background-color: var(--md-sys-color-outline);
     transform: translateY(-50%);
     transition:
-        transform 0.22s var(--md-motion-emphasized),
-        width 0.22s var(--md-motion-standard),
-        height 0.22s var(--md-motion-standard),
-        background-color 0.22s var(--md-motion-standard);
+        transform 0.2s var(--md-motion-emphasized-decelerate),
+        width 0.2s var(--md-motion-standard),
+        height 0.2s var(--md-motion-standard),
+        background-color 0.2s var(--md-motion-standard);
 }
 
 .m3-switch:checked {
@@ -966,13 +1041,13 @@ button {
    ========================================================================== */
 
 .share-acoes {
-    gap: 12px;
+    gap: 10px;
 }
 
 .btn-share {
     justify-content: flex-start;
-    padding: 14px 18px;
-    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 13px 18px;
+    border-radius: var(--md-sys-shape-corner-large);
 }
 
 /* ==========================================================================
@@ -982,37 +1057,30 @@ button {
 .temas-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
 }
 
 .tema-opcao {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px;
-    min-height: 54px;
-    border-radius: var(--md-sys-shape-corner-medium);
-    background-color: var(--md-sys-color-surface-container-low);
-    border: 1.5px solid var(--md-sys-color-outline-variant);
-    font-family: var(--font-display);
-    font-size: 0.92rem;
+    padding: 12px 14px;
+    min-height: 52px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--md-sys-color-on-surface);
     text-align: left;
     transition:
-        border-color 0.2s var(--md-motion-standard),
-        background-color 0.2s var(--md-motion-standard),
-        transform 0.16s var(--md-motion-standard);
+        border-color 0.18s var(--md-motion-standard),
+        background-color 0.18s var(--md-motion-standard);
 }
 
 .tema-opcao:hover {
     background-color: var(--md-sys-color-surface-container);
-    border-color: var(--md-sys-color-primary);
-    transform: translateY(-1px);
-}
-
-.tema-opcao:active {
-    transform: scale(0.97);
+    border-color: var(--md-sys-color-outline);
 }
 
 .tema-opcao.tema-ativo {
@@ -1022,21 +1090,19 @@ button {
 }
 
 .tema-swatch {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border-radius: var(--md-sys-shape-corner-full);
     flex-shrink: 0;
-    border: 2px solid rgba(0, 0, 0, 0.08);
-    position: relative;
-    overflow: hidden;
+    border: 1.5px solid rgba(15, 20, 30, 0.14);
 }
 
-.swatch-preto    { background: linear-gradient(135deg, #16171A 50%, #D0BCFF 50%); }
-.swatch-azul     { background: linear-gradient(135deg, #0B57D0 50%, #D3E3FD 50%); }
-.swatch-roxo     { background: linear-gradient(135deg, #6750A4 50%, #EADDFF 50%); }
-.swatch-amarelo  { background: linear-gradient(135deg, #946200 50%, #FFDEA6 50%); }
-.swatch-verde    { background: linear-gradient(135deg, #146C2E 50%, #C4EED0 50%); }
-.swatch-vermelho { background: linear-gradient(135deg, #B3261E 50%, #FFDAD6 50%); }
+.swatch-preto    { background: linear-gradient(135deg, #1A1C20 50%, #D9DEE7 50%); }
+.swatch-azul     { background: linear-gradient(135deg, #2759B5 50%, #D5E3FC 50%); }
+.swatch-roxo     { background: linear-gradient(135deg, #62479E 50%, #E7DCFC 50%); }
+.swatch-amarelo  { background: linear-gradient(135deg, #8B5E16 50%, #F7E1B5 50%); }
+.swatch-verde    { background: linear-gradient(135deg, #1E6B3A 50%, #CBEBD5 50%); }
+.swatch-vermelho { background: linear-gradient(135deg, #AD2F28 50%, #F9D9D5 50%); }
 
 /* ==========================================================================
    Animations
@@ -1050,7 +1116,7 @@ button {
 @keyframes slideUpSheet {
     from {
         opacity: 0;
-        transform: translateY(36px);
+        transform: translateY(28px);
     }
     to {
         opacity: 1;
@@ -1061,7 +1127,7 @@ button {
 @keyframes popDialog {
     from {
         opacity: 0;
-        transform: translate(-50%, -46%) scale(0.96);
+        transform: translate(-50%, -48%) scale(0.97);
     }
     to {
         opacity: 1;
@@ -1073,16 +1139,18 @@ button {
    Responsive Breakpoints
    ========================================================================== */
 
-/* Small smartphones (<= 360px) */
 @media (max-width: 360px) {
+    .app-shell {
+        padding: 8px;
+    }
+
     .app-card {
-        padding-left: 14px;
-        padding-right: 14px;
+        padding: 16px 14px 20px;
+        border-radius: 20px;
     }
 
     .top-bar-subtitulo {
-        font-size: 0.7rem;
-        letter-spacing: 0.08em;
+        font-size: 0.75rem;
     }
 
     .icon-btn {
@@ -1095,12 +1163,7 @@ button {
     }
 }
 
-/* Tablets & Desktops (>= 600px) — Floating Card like Reference Image */
 @media (min-width: 600px) {
-    body {
-        background-color: var(--md-sys-color-surface-container-low);
-    }
-
     .app-shell {
         padding: 36px 20px;
         justify-content: center;
@@ -1108,14 +1171,12 @@ button {
 
     .app-card {
         max-width: 520px;
-        min-height: min(760px, calc(100dvh - 72px));
+        min-height: min(740px, calc(100dvh - 72px));
         border-radius: var(--md-sys-shape-corner-extra-large);
         padding: 28px 32px 32px;
         box-shadow: var(--md-elevation-3);
-        border: 1px solid var(--md-sys-color-outline-variant);
     }
 
-    /* True mathematical centering of "TODAS AS TAREFAS" on tablet/desktop */
     .top-bar {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
@@ -1135,7 +1196,6 @@ button {
         justify-self: end;
     }
 
-    /* Convert Bottom Sheet into centered Material 3 Dialog on larger screens */
     .sheet-handle {
         display: none;
     }
@@ -1147,9 +1207,15 @@ button {
         bottom: auto;
         transform: translate(-50%, -50%);
         width: min(440px, calc(100vw - 32px));
+        border: 1px solid var(--md-sys-color-outline-variant);
         border-radius: var(--md-sys-shape-corner-extra-large);
-        padding: 28px;
-        animation: popDialog 0.24s var(--md-motion-emphasized);
+        padding: 24px 28px 28px;
+        animation: popDialog 0.2s var(--md-motion-emphasized-decelerate);
+    }
+
+    .modal-footer .btn-m3-filled {
+        width: auto;
+        min-width: 132px;
     }
 
     .temas-grid {
@@ -1157,19 +1223,18 @@ button {
     }
 }
 
-/* Large Desktops (>= 1024px) */
 @media (min-width: 1024px) {
     .app-shell {
         padding: 48px 24px;
     }
 
     .app-card {
-        max-width: 560px;
+        max-width: 548px;
         padding: 32px 36px 36px;
     }
 }
 
-/* Accessibility: Reduced Motion */
+/* Acessibilidade: Movimento Reduzido */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
