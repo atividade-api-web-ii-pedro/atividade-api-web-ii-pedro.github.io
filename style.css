@@ -442,9 +442,7 @@ body.tema-escuro .btn-modo .icon-sol {
     filter: var(--icon-img-filter);
     mix-blend-mode: var(--icon-img-blend);
     opacity: var(--icon-img-opacity);
-    transition:
-        opacity 0.18s var(--md-motion-standard),
-        filter 0.24s var(--md-motion-standard);
+    transition: opacity 0.18s var(--md-motion-standard);
 }
 
 .icon-btn:hover .icon-img {
