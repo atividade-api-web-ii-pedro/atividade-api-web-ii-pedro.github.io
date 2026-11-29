@@ -163,8 +163,8 @@
         targetAmbientColor = readCssColor("--md-sys-color-outline", "#74777F");
 
         const isDark =
-            document.body.classList.contains("tema-preto") ||
-            document.body.dataset.tema === "preto";
+            document.body.classList.contains("tema-escuro") ||
+            document.body.dataset.tema === "escuro";
 
         primaryLayer.material.opacity = isDark ? 0.52 : 0.44;
         ambientLayer.material.opacity = isDark ? 0.36 : 0.3;

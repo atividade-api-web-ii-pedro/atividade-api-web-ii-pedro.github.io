@@ -67,46 +67,45 @@
 }
 
 /* ==========================================================================
-   Material You Dynamic Theme Presets — Derivação tonal completa em OKLCH
+   Material You Dynamic Theme Presets — Paletas de Cor + Modo Escuro
    ========================================================================== */
 
-/* Preto: Grafite monocromático mineral (sem preto puro #000 nem roxo genérico) */
-body.tema-preto,
-body[data-tema="preto"] {
-    --md-sys-color-primary: oklch(0.87 0.012 255);
-    --md-sys-color-on-primary: oklch(0.18 0.008 255);
-    --md-sys-color-primary-container: oklch(0.3 0.012 255);
-    --md-sys-color-on-primary-container: oklch(0.94 0.008 255);
+/* Cinza: Grafite claro / Mineral Neutro */
+body.tema-cinza,
+body[data-tema="cinza"] {
+    --theme-hue: 255;
+    --theme-dark-primary: oklch(0.84 0.01 255);
+    --theme-dark-on-primary: oklch(0.18 0.008 255);
+    --theme-dark-primary-container: oklch(0.3 0.01 255);
+    --theme-dark-on-primary-container: oklch(0.93 0.006 255);
 
-    --md-sys-color-surface: oklch(0.195 0.007 260);
-    --md-sys-color-surface-dim: oklch(0.155 0.006 260);
-    --md-sys-color-surface-container-lowest: oklch(0.195 0.007 260);
-    --md-sys-color-surface-container-low: oklch(0.155 0.006 260);
-    --md-sys-color-surface-container: oklch(0.235 0.008 260);
-    --md-sys-color-surface-container-high: oklch(0.265 0.009 260);
-    --md-sys-color-surface-container-highest: oklch(0.315 0.01 260);
+    --md-sys-color-primary: oklch(0.42 0.014 255);
+    --md-sys-color-on-primary: oklch(0.99 0.002 255);
+    --md-sys-color-primary-container: oklch(0.89 0.01 255);
+    --md-sys-color-on-primary-container: oklch(0.22 0.012 255);
 
-    --md-sys-color-on-surface: oklch(0.93 0.006 260);
-    --md-sys-color-on-surface-variant: oklch(0.73 0.009 260);
-    --md-sys-color-outline: oklch(0.56 0.01 260);
-    --md-sys-color-outline-variant: oklch(0.31 0.009 260);
+    --md-sys-color-surface: oklch(0.975 0.003 255);
+    --md-sys-color-surface-container-lowest: oklch(0.986 0.002 255);
+    --md-sys-color-surface-container-low: oklch(0.938 0.005 255);
+    --md-sys-color-surface-container: oklch(0.912 0.006 255);
+    --md-sys-color-surface-container-high: oklch(0.885 0.007 255);
+    --md-sys-color-surface-container-highest: oklch(0.858 0.008 255);
 
-    --md-sys-color-error-container: oklch(0.34 0.095 22);
-    --md-sys-color-on-error-container: oklch(0.92 0.045 22);
-    --md-sys-color-scrim: rgba(8, 10, 14, 0.56);
-
-    --md-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.28);
-    --md-elevation-modal: 0 20px 44px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32);
-
-    --icon-img-filter: invert(1);
-    --icon-img-blend: screen;
-    --icon-img-opacity: 0.78;
-    --icon-img-opacity-hover: 1;
+    --md-sys-color-on-surface: oklch(0.2 0.008 255);
+    --md-sys-color-on-surface-variant: oklch(0.43 0.01 255);
+    --md-sys-color-outline: oklch(0.55 0.009 255);
+    --md-sys-color-outline-variant: oklch(0.845 0.008 255);
 }
 
 /* Azul: Material 3 Ocean Slate */
 body.tema-azul,
 body[data-tema="azul"] {
+    --theme-hue: 256;
+    --theme-dark-primary: oklch(0.78 0.105 256);
+    --theme-dark-on-primary: oklch(0.2 0.055 256);
+    --theme-dark-primary-container: oklch(0.32 0.075 256);
+    --theme-dark-on-primary-container: oklch(0.91 0.04 256);
+
     --md-sys-color-primary: oklch(0.45 0.145 256);
     --md-sys-color-on-primary: oklch(0.99 0.004 256);
     --md-sys-color-primary-container: oklch(0.9 0.048 256);
@@ -128,6 +127,12 @@ body[data-tema="azul"] {
 /* Roxo: Material 3 Baseline Iris contido */
 body.tema-roxo,
 body[data-tema="roxo"] {
+    --theme-hue: 296;
+    --theme-dark-primary: oklch(0.8 0.095 296);
+    --theme-dark-on-primary: oklch(0.21 0.055 296);
+    --theme-dark-primary-container: oklch(0.33 0.07 296);
+    --theme-dark-on-primary-container: oklch(0.92 0.04 296);
+
     --md-sys-color-primary: oklch(0.46 0.125 296);
     --md-sys-color-on-primary: oklch(0.99 0.004 296);
     --md-sys-color-primary-container: oklch(0.91 0.045 296);
@@ -149,6 +154,12 @@ body[data-tema="roxo"] {
 /* Amarelo: Material 3 Warm Ochre / Paper */
 body.tema-amarelo,
 body[data-tema="amarelo"] {
+    --theme-hue: 78;
+    --theme-dark-primary: oklch(0.82 0.105 80);
+    --theme-dark-on-primary: oklch(0.22 0.05 74);
+    --theme-dark-primary-container: oklch(0.35 0.065 76);
+    --theme-dark-on-primary-container: oklch(0.93 0.05 82);
+
     --md-sys-color-primary: oklch(0.49 0.115 74);
     --md-sys-color-on-primary: oklch(0.99 0.006 80);
     --md-sys-color-primary-container: oklch(0.915 0.065 82);
@@ -170,6 +181,12 @@ body[data-tema="amarelo"] {
 /* Verde: Material 3 Botanical Sage */
 body.tema-verde,
 body[data-tema="verde"] {
+    --theme-hue: 152;
+    --theme-dark-primary: oklch(0.79 0.095 152);
+    --theme-dark-on-primary: oklch(0.2 0.05 152);
+    --theme-dark-primary-container: oklch(0.32 0.06 152);
+    --theme-dark-on-primary-container: oklch(0.91 0.04 152);
+
     --md-sys-color-primary: oklch(0.44 0.11 152);
     --md-sys-color-on-primary: oklch(0.99 0.004 152);
     --md-sys-color-primary-container: oklch(0.905 0.048 152);
@@ -191,6 +208,12 @@ body[data-tema="verde"] {
 /* Vermelho: Material 3 Terracotta / Rose Clay */
 body.tema-vermelho,
 body[data-tema="vermelho"] {
+    --theme-hue: 24;
+    --theme-dark-primary: oklch(0.8 0.1 24);
+    --theme-dark-on-primary: oklch(0.22 0.06 24);
+    --theme-dark-primary-container: oklch(0.34 0.075 24);
+    --theme-dark-on-primary-container: oklch(0.92 0.04 24);
+
     --md-sys-color-primary: oklch(0.48 0.145 24);
     --md-sys-color-on-primary: oklch(0.99 0.004 24);
     --md-sys-color-primary-container: oklch(0.915 0.044 24);
@@ -207,6 +230,39 @@ body[data-tema="vermelho"] {
     --md-sys-color-on-surface-variant: oklch(0.44 0.024 24);
     --md-sys-color-outline: oklch(0.56 0.022 24);
     --md-sys-color-outline-variant: oklch(0.865 0.02 24);
+}
+
+/* Modo Escuro Material 3 — combina automaticamente com a cor selecionada */
+body.tema-escuro {
+    --md-sys-color-primary: var(--theme-dark-primary, oklch(0.84 0.014 258));
+    --md-sys-color-on-primary: var(--theme-dark-on-primary, oklch(0.18 0.008 258));
+    --md-sys-color-primary-container: var(--theme-dark-primary-container, oklch(0.3 0.014 258));
+    --md-sys-color-on-primary-container: var(--theme-dark-on-primary-container, oklch(0.94 0.008 258));
+
+    --md-sys-color-surface: oklch(0.195 0.008 var(--theme-hue, 258));
+    --md-sys-color-surface-dim: oklch(0.155 0.007 var(--theme-hue, 258));
+    --md-sys-color-surface-container-lowest: oklch(0.195 0.008 var(--theme-hue, 258));
+    --md-sys-color-surface-container-low: oklch(0.155 0.007 var(--theme-hue, 258));
+    --md-sys-color-surface-container: oklch(0.235 0.009 var(--theme-hue, 258));
+    --md-sys-color-surface-container-high: oklch(0.265 0.01 var(--theme-hue, 258));
+    --md-sys-color-surface-container-highest: oklch(0.315 0.011 var(--theme-hue, 258));
+
+    --md-sys-color-on-surface: oklch(0.93 0.006 var(--theme-hue, 258));
+    --md-sys-color-on-surface-variant: oklch(0.73 0.01 var(--theme-hue, 258));
+    --md-sys-color-outline: oklch(0.56 0.012 var(--theme-hue, 258));
+    --md-sys-color-outline-variant: oklch(0.31 0.01 var(--theme-hue, 258));
+
+    --md-sys-color-error-container: oklch(0.34 0.095 22);
+    --md-sys-color-on-error-container: oklch(0.92 0.045 22);
+    --md-sys-color-scrim: rgba(8, 10, 14, 0.56);
+
+    --md-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.28);
+    --md-elevation-modal: 0 20px 44px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32);
+
+    --icon-img-filter: invert(1);
+    --icon-img-blend: screen;
+    --icon-img-opacity: 0.78;
+    --icon-img-opacity-hover: 1;
 }
 
 /* ==========================================================================
@@ -408,6 +464,40 @@ button {
 
 .icon-btn:active {
     background-color: color-mix(in oklch, var(--md-sys-color-on-surface) 12%, transparent);
+}
+
+/* Botão animado de alternância Claro / Escuro */
+.btn-modo {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modo .icon-sol,
+.btn-modo .icon-lua {
+    position: absolute;
+    transition:
+        transform 0.36s var(--md-motion-emphasized-decelerate),
+        opacity 0.24s var(--md-motion-standard);
+}
+
+.btn-modo .icon-lua {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.btn-modo .icon-sol {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+body.tema-escuro .btn-modo .icon-lua {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+body.tema-escuro .btn-modo .icon-sol {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
 }
 
 .icon-svg {
@@ -1100,7 +1190,7 @@ button {
     border: 1.5px solid rgba(15, 20, 30, 0.14);
 }
 
-.swatch-preto    { background: linear-gradient(135deg, #1A1C20 50%, #D9DEE7 50%); }
+.swatch-cinza    { background: linear-gradient(135deg, #5A5F6A 50%, #DDE0E6 50%); }
 .swatch-azul     { background: linear-gradient(135deg, #2759B5 50%, #D5E3FC 50%); }
 .swatch-roxo     { background: linear-gradient(135deg, #62479E 50%, #E7DCFC 50%); }
 .swatch-amarelo  { background: linear-gradient(135deg, #8B5E16 50%, #F7E1B5 50%); }
@@ -1142,6 +1232,17 @@ button {
    Responsive Breakpoints
    ========================================================================== */
 
+@media (max-width: 420px) {
+    .icon-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .top-bar-subtitulo {
+        font-size: 0.72rem;
+    }
+}
+
 @media (max-width: 360px) {
     .app-shell {
         padding: 8px;
@@ -1150,15 +1251,6 @@ button {
     .app-card {
         padding: 16px 14px 20px;
         border-radius: 20px;
-    }
-
-    .top-bar-subtitulo {
-        font-size: 0.75rem;
-    }
-
-    .icon-btn {
-        width: 36px;
-        height: 36px;
     }
 
     .temas-grid {
